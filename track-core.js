@@ -630,10 +630,21 @@
       dKm: Math.round((a.distanceKm - b.distanceKm) * 10) / 10, dGainM: a.gainM - b.gainM };
   }
 
+  // A gear temperature rating typed as text ("-5°C", "-5 C", "20°F",
+  // "5", "−3 °C") as °C, or null when there's no number. Fahrenheit only
+  // when it says F.
+  function tempRatingC(text){
+    const m = /([-−–]?\s*\d+(?:[.,]\d+)?)\s*°?\s*([CF])?/i.exec(String(text || ''));
+    if(!m) return null;
+    const v = Number(m[1].replace(/[−–]/, '-').replace(/\s/g, '').replace(',', '.'));
+    if(!isFinite(v)) return null;
+    return m[2] && m[2].toUpperCase() === 'F' ? Math.round((v - 32) * 5 / 9) : v;
+  }
+
   return {
     MAX_POINTS, MAX_PROFILE_POINTS, ELE_THRESHOLD_M,
     haversine, sampleIndices, elevationStats, cumulativeKm, profileEleAt,
     trackSeries, buildTrack, trim, split, merge, toGpx, gpxFileName, joinTracks, sliceKm,
-    densifyLine, joinSegments, parseBrouter, estimateHikingSec, sunTimes, terrainSummary, splitDays, yearSummary, personalPace, difficulty, DIFFICULTY_LEVELS, kmMarkers, personalBests, highestPoint, gradeBreakdown, pointAtKm, onThisDay, latestStart, waterLitresPerHour, yearCompare,
+    densifyLine, joinSegments, parseBrouter, estimateHikingSec, sunTimes, terrainSummary, splitDays, yearSummary, personalPace, difficulty, DIFFICULTY_LEVELS, kmMarkers, personalBests, highestPoint, gradeBreakdown, pointAtKm, onThisDay, latestStart, waterLitresPerHour, yearCompare, tempRatingC,
   };
 });

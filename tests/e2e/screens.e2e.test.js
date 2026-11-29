@@ -419,6 +419,14 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   assert.match(days[0], /Partly cloudy · 4–15 °C · rain 10 % · wind up to 18 km\/h$/);
   assert.match(days[1], /Rain · 6–11 °C · rain 80 % \(12\.5 mm\) · wind up to 32 km\/h$/);
   assert.match(await text(page, '#tripWaterPlan'), /^Water: about [\d.]+ L on the longest day \(\d.* of walking, forecast high 15 °C\) — up to /, 'the water line uses the forecast');
+  // The sleep system's rating against the forecast low (4.2 °C): only once there's a rated one packed.
+  assert.ok(await page.isHidden('#tripSleepCheck'));
+  const sleep = rating => page.evaluate(r => {
+    gearItems.find(g => g.id === 'g2').tempRating = r; trips.find(tr => tr.id === 'trip_wx').gearIds = ['g2']; renderTripDetail();
+    return document.getElementById('tripSleepCheck').textContent;
+  }, rating);
+  assert.equal(await sleep('5°C'), 'Sleep: Revelation 20 is rated to 5 °C, above the forecast low of 4 °C — bring a warmer bag or extra layers.');
+  assert.equal(await sleep('-2 C'), 'Sleep: Revelation 20 is rated to −2 °C, comfortably below the forecast low of 4 °C.');
   assert.deepEqual(asked, [['46.02', '7.75', soon, isoInDays(4)]], 'only the rounded start point and the dates are sent');
   await page.evaluate(()=> renderTripDetail());
   assert.equal(asked.length, 1, 're-rendering does not ask again');

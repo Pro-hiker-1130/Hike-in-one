@@ -404,3 +404,7 @@ test('yearCompare sets a year against the one before, to the same date for the c
   assert.deepEqual(T.yearCompare(list, '2026', '2026-05-15'), { prevYear: '2025', toDate: '05-15', dCount: 1, dKm: 7, dGainM: -100 });
   assert.equal(T.yearCompare(list, '2024', '2026-11-27'), null, 'nothing in 2023');
 });
+
+test('tempRatingC reads a typed temperature rating as °C', () => {
+  assert.deepEqual(['-5°C', '-5 C', '−3 °C', '5', '20°F', '32 F', 'comfort 2.5°C', '', 'warm'].map(T.tempRatingC), [-5, -5, -3, 5, -7, 0, 2.5, null, null]);
+});

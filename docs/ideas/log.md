@@ -3,6 +3,26 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-11-29 — research
+
+Looked at: sleeping bag ratings against the weather. REI, NEMO and
+Western Mountaineering all say to choose a bag rated below the lowest
+temperature you expect, and to aim a little lower; Sea to Summit
+stresses that ratings are guidelines, not guarantees. I found no app
+that checks this. Budget used: 1 search, 0 fetches.
+Changed: once a planned trip's forecast has loaded, its planning card
+adds a "Sleep:" line comparing the packed sleep system's temperature
+rating with the coldest forecast night: "comfortably below" (3 °C or
+more to spare), "just below — aim a little lower if you sleep cold", or
+"above — bring a warmer bag or extra layers". With several rated items,
+the one rated coldest decides. The rating is read from the gear's
+free-text "Temp rating" (°C, or °F when it says F).
+`TrackCore.tempRatingC` has a unit test; the forecast e2e test checks
+two ratings. Service worker cache `waypoints-v89`. All tests pass:
+64 unit, 68 e2e.
+For the owner: the 3 °C margin is my choice; the sources only say
+"a little lower".
+
 ## 2026-11-28 — polish
 
 Looked at: Settings on desktop, the track editor on a phone, and the
