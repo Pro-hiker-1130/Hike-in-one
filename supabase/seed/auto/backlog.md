@@ -147,3 +147,5 @@ pin down to "Skipped" with a reason.
 - Zpacks Altaplex Classic: Zpacks pages give conflicting weights (380 g and 467 g).
 - Tarptent StratoSpire Li: weight depends on version and year (737 to 853 g).
 - Arc'teryx Atom Hoody: already in the catalog.
+- Hilleberg Anjan 2: minimum weight listings differ (1.4 and 1.5 kg) and Hilleberg's own page figure was unclear.
+- Montbell Tachyon Anorak: discontinued and size-dependent.
