@@ -788,6 +788,7 @@ label.ghost-btn{display:inline-flex;align-items:center;cursor:pointer;}
 .trip-weather-day{display:flex;flex-wrap:wrap;gap:2px 12px;padding:4px 0;}
 .trip-weather-date{font-weight:600;min-width:120px;}
 .trip-weather-text,.trip-weather-note{color:var(--muted);margin:0;}
+.trip-weather-text strong{color:var(--parchment);font-weight:600;}
 /* Loading: two soft bars with a light sheen passing over them. */
 @keyframes skeleton-sheen{from{background-position:120% 0;}to{background-position:-20% 0;}}
 .trip-weather-skeleton span{display:block;height:12px;margin:8px 0;border-radius:6px;

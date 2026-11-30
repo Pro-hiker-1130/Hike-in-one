@@ -18,6 +18,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 
 ## Polish
 
+- Trip page on phones: "Share with partners" wraps onto two lines in the track buttons row — S
 
 
 
@@ -83,6 +84,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-11-27 — Time out stat on a trip page (research)
 - 2026-11-28 — Pop-up messages use the screen width; actions as a small button (polish)
 - 2026-11-29 — Sleep system rating checked against the forecast low (research)
+- 2026-11-30 — Forecast reads "−1 to 9 °C" with the weather word in bold (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

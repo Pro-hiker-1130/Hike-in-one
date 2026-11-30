@@ -416,8 +416,9 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   assert.equal(await page.locator('#tripWeather .trip-weather-skeleton').count(), 0, 'placeholders replaced');
   const days = await page.$$eval('#tripWeather .trip-weather-day', els => els.map(e => e.textContent));
   assert.equal(days.length, 2, 'two days at 15 km a day');
-  assert.match(days[0], /Partly cloudy · 4–15 °C · rain 10 % · wind up to 18 km\/h$/);
-  assert.match(days[1], /Rain · 6–11 °C · rain 80 % \(12\.5 mm\) · wind up to 32 km\/h$/);
+  assert.match(days[0], /Partly cloudy · 4 to 15 °C · rain 10 % · wind up to 18 km\/h$/);
+  assert.match(days[1], /Rain · 6 to 11 °C · rain 80 % \(12\.5 mm\) · wind up to 32 km\/h$/);
+  assert.equal(await page.$eval('#tripWeather .trip-weather-day strong', el => el.textContent), 'Partly cloudy', 'the weather word stands out');
   assert.match(await text(page, '#tripWaterPlan'), /^Water: about [\d.]+ L on the longest day \(\d.* of walking, forecast high 15 °C\) — up to /, 'the water line uses the forecast');
   // The sleep system's rating against the forecast low (4.2 °C): only once there's a rated one packed.
   assert.ok(await page.isHidden('#tripSleepCheck'));

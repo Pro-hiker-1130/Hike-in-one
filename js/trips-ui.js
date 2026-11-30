@@ -501,9 +501,14 @@ function renderTripWeather(trip, tks){
       row.className = 'trip-weather-day';
       row.innerHTML = '<span class="trip-weather-date"></span><span class="trip-weather-text"></span>';
       row.firstChild.textContent = friendlyDate(iso);
-      row.lastChild.textContent = [weatherWord(d.weather_code[i]), r(d.temperature_2m_min[i]) + '–' + r(d.temperature_2m_max[i]) + ' °C',
+      // "−1 to 9 °C": a real minus and words, not "-1–9"; the weather word in bold.
+      const temp = v => v == null ? '–' : (Math.round(v) < 0 ? '\u2212' : '') + Math.abs(Math.round(v));
+      const word = weatherWord(d.weather_code[i]);
+      const rest = [temp(d.temperature_2m_min[i]) + ' to ' + temp(d.temperature_2m_max[i]) + ' °C',
         'rain ' + r(d.precipitation_probability_max[i]) + ' %' + (d.precipitation_sum[i] ? ' (' + d.precipitation_sum[i] + ' mm)' : ''),
-        'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].filter(Boolean).join(' · ');
+        'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].join(' · ');
+      if(word){ const b = document.createElement('strong'); b.textContent = word; row.lastChild.append(b, ' · ' + rest); }
+      else row.lastChild.textContent = rest;
       el.appendChild(row);
     });
     const credit = document.createElement('p');

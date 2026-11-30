@@ -3,6 +3,21 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-11-30 — polish
+
+Looked at: a planned trip's forecast on a 390 px phone, with a mocked
+forecast that includes a frosty night. A cold day read "−1–9 °C"
+(really "-1–9"): a hyphen minus next to an en-dash range, easy to
+misread as 1 to 9. Every row was the same grey text, so the days were
+hard to scan.
+Changed: forecast temperatures use a real minus and words, "−1 to 9
+°C", and each day's weather word ("Partly cloudy", "Rain") is in bold
+dark text before the details. The forecast e2e test checks the new
+wording and the bold word. Service worker cache `waypoints-v90`. All
+tests pass: 64 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide. Noticed for later: on phones "Share
+with partners" wraps onto two lines in the trip's track buttons.
+
 ## 2026-11-29 — research
 
 Looked at: sleeping bag ratings against the weather. REI, NEMO and
