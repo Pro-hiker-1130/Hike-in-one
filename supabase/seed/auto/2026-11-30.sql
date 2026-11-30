@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('MSR', 'Hubba Hubba 3', null, 'Shelter', 1550, '{"capacity_persons": 3}', 'Freestanding three-person tent. Listed weight is the minimum weight (body, fly and poles; no stakes or guylines); the packaged weight is about 1.72 kg.', 'https://campmor.com/products/msr-hubba-hubba-3-tent-v7', 'seed'),
+('Nemo', 'Dagger OSMO 3P', null, 'Shelter', 1750, '{"capacity_persons": 3}', 'Freestanding three-person tent. Listed weight is the brand minimum weight of 3 lb 14 oz; some retailers list 1.74 kg and packed weight is about 2 kg.', 'https://www.frontenacoutfitters.com/dagger-3p-ultralight-backpacking-tent.html', 'seed'),
+('REI Co-op', 'Quarter Dome SL 2', null, 'Shelter', 1134, '{"capacity_persons": 2}', 'Lightweight freestanding two-person tent. Listed weight is REI''s minimum trail weight of 2 lb 8 oz.', 'https://www.rei.com/product/147863/rei-co-op-quarter-dome-sl-2-tent', 'seed'),
+('Big Agnes', 'Tiger Wall UL1', null, 'Shelter', 850, '{"capacity_persons": 1}', 'Ultralight one-person tent. Listed weight is the Big Agnes figure excluding pegs; REI lists a minimum trail weight of about 822 g.', 'https://www.jensonusa.com/big-agnes-tiger-wall-ul1-tent', 'seed')
+on conflict (normalized_key) do nothing;

@@ -149,3 +149,10 @@ pin down to "Skipped" with a reason.
 - Arc'teryx Atom Hoody: already in the catalog.
 - Hilleberg Anjan 2: minimum weight listings differ (1.4 and 1.5 kg) and Hilleberg's own page figure was unclear.
 - Montbell Tachyon Anorak: discontinued and size-dependent.
+- Marmot Tungsten UL 2P: no reliable minimum weight found.
+- Outdoor Research Echo Hoodie: listings range from 115 to 150 g with no clear version split.
+- Arc'teryx Gamma Hoody: single unavailable listing only.
+- Rab Cirrus Flex 2.0 Hoody: no brand weight, retailer figures differ by size and version.
+- Marmot PreCip Eco Pants: one retailer figure and a conflicting review (8 oz versus 11 oz).
+- Patagonia Houdini Pants: no gram figure found for the men's version.
+- Outdoor Research Helium Rain Pants: weights differ by version (190 g and 320 g).
