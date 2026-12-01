@@ -156,3 +156,6 @@ pin down to "Skipped" with a reason.
 - Marmot PreCip Eco Pants: one retailer figure and a conflicting review (8 oz versus 11 oz).
 - Patagonia Houdini Pants: no gram figure found for the men's version.
 - Outdoor Research Helium Rain Pants: weights differ by version (190 g and 320 g).
+- Vango F10 Xenon UL 2: listings range from 1.4 kg trail weight to 1.68 kg excluding pegs and bags.
+- Montane Minimus Lite Jacket: listed weights differ (190, 215 and 237 g).
+- Arc'teryx Beta LT Pants: single resale listing only.

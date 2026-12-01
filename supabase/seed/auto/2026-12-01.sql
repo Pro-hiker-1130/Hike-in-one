@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Hilleberg', 'Enan', null, 'Shelter', 1200, '{"capacity_persons": 1}', 'Four-season one-person tent. Listed weight is the brand total weight including everything in the package; minimum weight (tent, inner and pole) is listed by retailers at 870 to 960 g.', 'https://hilleberg.com/eng/tent/yellow-label-tents/enan', 'seed'),
+('Terra Nova', 'Voyager Ultra 2', null, 'Shelter', 1000, '{"capacity_persons": 2}', 'Lightweight two-person tent. Listed weight is the brand minimum weight of 1 kg; packed weight is about 1.05 kg.', 'https://www.terra-nova.co.uk/products/voyager-ultra-2', 'seed'),
+('Rab', 'Borealis Hooded Jacket', 'Men''s M', 'Clothing', 273, '{"waterproof": false}', 'Lightweight insulated hooded jacket. Listed weight is for a men''s medium, 9.6 oz, as given by Rab Canada and REI.', 'https://rab.equipment/ca/mens-borealis-hooded-jacket', 'seed'),
+('Patagonia', 'Capilene Midweight Crew', 'Men''s', 'Clothing', 176, '{"waterproof": false}', 'Midweight synthetic base layer top. Listed weight is 176 g from three retailers; MEC lists about 167 g. Size not stated.', 'https://www.cotswoldoutdoor.com/p/patagonia-mens-capilene-midweight-crew-baselayer-B12BFA0158.html', 'seed')
+on conflict (normalized_key) do nothing;
