@@ -434,6 +434,8 @@ const FORECAST_DAYS = 16;
 const forecastCache = new Map();
 // tripId -> the highest forecast top temperature over the trip's days (°C).
 const tripForecastHigh = {};
+// tripId -> the lowest forecast night temperature over the trip's days (°C).
+const tripForecastLow = {};
 const WEATHER_WORDS = [[0,'Clear'],[1,'Mostly clear'],[2,'Partly cloudy'],[3,'Cloudy'],[48,'Fog'],[57,'Drizzle'],
   [67,'Rain'],[77,'Snow'],[82,'Showers'],[86,'Snow showers'],[99,'Thunderstorms']];
 function weatherWord(code){ const w = WEATHER_WORDS.find(([max]) => code <= max); return w ? w[1] : ''; }
@@ -489,7 +491,9 @@ function renderTripWeather(trip, tks){
     const d = data.daily;
     const highs = (d.temperature_2m_max || []).filter(v => v != null);
     tripForecastHigh[trip.id] = highs.length ? Math.max(...highs) : null;
-    if(currentTripId === trip.id) renderTripWaterPlan(trip);
+    const lows = (d.temperature_2m_min || []).filter(v => v != null);
+    tripForecastLow[trip.id] = lows.length ? Math.min(...lows) : null;
+    if(currentTripId === trip.id){ renderTripWaterPlan(trip); renderTripSleepCheck(trip); }
     const r = v => v == null ? '–' : Math.round(v);
     el.innerHTML = '<p class="section-label trip-weather-title">Forecast at the start</p>';
     d.time.forEach((iso, i)=>{
@@ -497,9 +501,14 @@ function renderTripWeather(trip, tks){
       row.className = 'trip-weather-day';
       row.innerHTML = '<span class="trip-weather-date"></span><span class="trip-weather-text"></span>';
       row.firstChild.textContent = friendlyDate(iso);
-      row.lastChild.textContent = [weatherWord(d.weather_code[i]), r(d.temperature_2m_min[i]) + '–' + r(d.temperature_2m_max[i]) + ' °C',
+      // "−1 to 9 °C": a real minus and words, not "-1–9"; the weather word in bold.
+      const temp = v => v == null ? '–' : (Math.round(v) < 0 ? '\u2212' : '') + Math.abs(Math.round(v));
+      const word = weatherWord(d.weather_code[i]);
+      const rest = [temp(d.temperature_2m_min[i]) + ' to ' + temp(d.temperature_2m_max[i]) + ' °C',
         'rain ' + r(d.precipitation_probability_max[i]) + ' %' + (d.precipitation_sum[i] ? ' (' + d.precipitation_sum[i] + ' mm)' : ''),
-        'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].filter(Boolean).join(' · ');
+        'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].join(' · ');
+      if(word){ const b = document.createElement('strong'); b.textContent = word; row.lastChild.append(b, ' · ' + rest); }
+      else row.lastChild.textContent = rest;
       el.appendChild(row);
     });
     const credit = document.createElement('p');
@@ -660,6 +669,7 @@ function renderTripGear(trip){
 
   renderTripFoodPlan(trip, gearList);
   renderTripWaterPlan(trip);
+  renderTripSleepCheck(trip);
 
   // Planned trips: gear past (or near) the lifespan you set gets a warning,
   // before it's on the trail — the same wear the Gear Room cards show.
@@ -735,6 +745,24 @@ function planLine(el, text){
   const lead = document.createElement('strong');
   lead.textContent = text.slice(0, i);
   el.replaceChildren(...(i ? [lead, text.slice(i)] : [text]));
+}
+
+// The packed sleep system's rating against the forecast low: a bag or
+// quilt should be rated below the coldest night, with a few degrees to
+// spare. With several rated items, the one rated coldest decides.
+function renderTripSleepCheck(trip){
+  const el = document.getElementById('tripSleepCheck');
+  const low = tripForecastLow[trip.id];
+  const rated = tripGearItemsList(trip).filter(g => g.category === 'Sleep system')
+    .map(g => ({ g, c: TrackCore.tempRatingC(g.tempRating) })).filter(x => x.c != null)
+    .sort((a, b) => a.c - b.c);
+  el.hidden = tripStatus(trip) !== 'planned' || low == null || !rated.length;
+  if(el.hidden) return;
+  const best = rated[0], r = v => (Math.round(v) < 0 ? '\u2212' : '') + Math.abs(Math.round(v)) + ' °C';
+  planLine(el, 'Sleep: ' + best.g.name + ' is rated to ' + r(best.c) + (best.c <= low - 3
+    ? ', comfortably below the forecast low of ' + r(low) + '.'
+    : best.c <= low ? ', just below the forecast low of ' + r(low) + ' — aim a little lower if you sleep cold.'
+    : ', above the forecast low of ' + r(low) + ' — bring a warmer bag or extra layers.'));
 }
 
 function renderTripFoodPlan(trip, gearList){

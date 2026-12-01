@@ -3,6 +3,57 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-11-30 — polish
+
+Looked at: a planned trip's forecast on a 390 px phone, with a mocked
+forecast that includes a frosty night. A cold day read "−1–9 °C"
+(really "-1–9"): a hyphen minus next to an en-dash range, easy to
+misread as 1 to 9. Every row was the same grey text, so the days were
+hard to scan.
+Changed: forecast temperatures use a real minus and words, "−1 to 9
+°C", and each day's weather word ("Partly cloudy", "Rain") is in bold
+dark text before the details. The forecast e2e test checks the new
+wording and the bold word. Service worker cache `waypoints-v90`. All
+tests pass: 64 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide. Noticed for later: on phones "Share
+with partners" wraps onto two lines in the trip's track buttons.
+
+## 2026-11-29 — research
+
+Looked at: sleeping bag ratings against the weather. REI, NEMO and
+Western Mountaineering all say to choose a bag rated below the lowest
+temperature you expect, and to aim a little lower; Sea to Summit
+stresses that ratings are guidelines, not guarantees. I found no app
+that checks this. Budget used: 1 search, 0 fetches.
+Changed: once a planned trip's forecast has loaded, its planning card
+adds a "Sleep:" line comparing the packed sleep system's temperature
+rating with the coldest forecast night: "comfortably below" (3 °C or
+more to spare), "just below — aim a little lower if you sleep cold", or
+"above — bring a warmer bag or extra layers". With several rated items,
+the one rated coldest decides. The rating is read from the gear's
+free-text "Temp rating" (°C, or °F when it says F).
+`TrackCore.tempRatingC` has a unit test; the forecast e2e test checks
+two ratings. Service worker cache `waypoints-v89`. All tests pass:
+64 unit, 68 e2e.
+For the owner: the 3 °C margin is my choice; the sources only say
+"a little lower".
+
+## 2026-11-28 — polish
+
+Looked at: Settings on desktop, the track editor on a phone, and the
+pop-up message with an action button (Undo, Set a date) that several
+recent features use. On a 390 px phone the message was a narrow
+195 px block, three lines of centred text with the action as an
+underlined word squeezed underneath. Cause: it is centred with
+left: 50%, which held its width to half the screen, so its 90 % limit
+never applied.
+Changed: the message sizes to its text, up to the screen width minus
+32 px (420 px at most). With an action, the text sits on the left and
+the action is a small outlined button on the right; plain messages
+stay centred. CSS only. Service worker cache `waypoints-v88`. All tests
+pass: 63 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-11-27 — research (owner asked for 3 research days: C of 3)
 
 Looked at: trip recaps. Trailfold's recap shows time alongside
