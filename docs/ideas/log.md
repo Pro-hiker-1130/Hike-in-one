@@ -3,6 +3,24 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-01 — research
+
+Looked at: getting to the start of a hike. AllTrails' Directions
+button hands off to Google Maps (or the phone's preferred maps app) to
+drive to the trailhead, then its own navigation takes over on the
+trail; HiiKER's car app does the same drive-to-the-start job. Budget
+used: 1 search, 0 fetches.
+Changed: a planned trip with a route gets a "Directions" button among
+its track buttons. It opens driving directions to the route's start in
+the maps app (a Google Maps directions link, new tab); the start point
+leaves the device only when tapped. On phones the track buttons now
+sit two to a row, an odd one taking the whole row, so "Share with
+partners" no longer wraps (the backlog polish item). The "Trip plan"
+e2e test checks the link and that completed trips have none. Service
+worker cache `waypoints-v91`. All tests pass: 64 unit, 68 e2e.
+For the owner: the link uses Google Maps, which phones open in their
+maps app; say if you'd rather use OpenStreetMap directions.
+
 ## 2026-11-30 — polish
 
 Looked at: a planned trip's forecast on a 390 px phone, with a mocked

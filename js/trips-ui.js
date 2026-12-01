@@ -153,6 +153,11 @@ function renderTripDetail(){
   if(!trip){ showTripsList(); return; }
   const tks = tripTracks(trip);
   document.getElementById('tripDownloadRouteBtn').hidden = !tks.some(t => t.planned);
+  // Directions to the start: handed to the maps app (only when tapped), like a trailhead link.
+  const dirStart = tripStatus(trip) === 'planned' ? tripStartPoint(tks) : null;
+  const dirLink = document.getElementById('tripDirectionsLink');
+  dirLink.hidden = !dirStart;
+  if(dirStart) dirLink.href = 'https://www.google.com/maps/dir/?api=1&destination=' + dirStart[0].toFixed(5) + ',' + dirStart[1].toFixed(5);
   const dist = tripDistanceKm(trip);
   const gearList = tripGearItemsList(trip);
   const weight = tripGearWeight(trip);

@@ -770,12 +770,16 @@ select:focus-visible, textarea:focus-visible{
 @media (prefers-reduced-motion: reduce){.ele-draw-in{animation:none;}}
 
 .trip-gear-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+a.ghost-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
+a.ghost-btn[hidden]{display:none;}
 @media (max-width:560px){
   .trip-detail-section-head:has(.trip-gear-actions){flex-wrap:wrap;gap:10px;}
   .trip-gear-actions{width:100%;justify-content:flex-start;}
   /* Loadout menu on its own row, the buttons sharing the next one evenly. */
   .trip-gear-actions > select{flex:1 1 100%;}
   .trip-gear-actions > button:not([hidden]){flex:1 1 0;}
+  /* Track buttons: two to a row; an odd one out takes the whole row. */
+  .trip-gear-actions.trip-track-actions > :not([hidden]){flex:1 1 140px;}
 }
 .garage-actions{display:flex;gap:8px;flex-wrap:wrap;}
 .garage-actions>*{white-space:nowrap;}
