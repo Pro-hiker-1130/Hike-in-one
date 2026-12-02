@@ -159,3 +159,7 @@ pin down to "Skipped" with a reason.
 - Vango F10 Xenon UL 2: listings range from 1.4 kg trail weight to 1.68 kg excluding pegs and bags.
 - Montane Minimus Lite Jacket: listed weights differ (190, 215 and 237 g).
 - Arc'teryx Beta LT Pants: single resale listing only.
+- Tarptent Dipole 1 Li: only a pre-production prototype weight (22.6 oz) was found.
+- Tarptent Stratospire 1: no confirmed weight found.
+- Patagonia Nano Puff Hoody: one REI figure of 14.1 oz that may belong to an older version.
+- Smartwool Merino 250 Baselayer Bottom: single retailer figure.
