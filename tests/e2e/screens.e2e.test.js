@@ -1253,6 +1253,8 @@ test('track editor: trim with undo, split, join, rename, download GPX and delete
   await page.click('.track-edit-btn >> nth=1');
   await page.click('.te-tab[data-tab="join"]');
   assert.match(await page.$eval('#teJoinSelect option:checked', o => o.textContent), /^Eiger trail ·/);
+  // The track to join shows on the map, dashed, before joining.
+  assert.equal(await page.evaluate(()=>{ let n = 0; teLayers.eachLayer(l => { if(l.options.dashArray === '7 6') n++; }); return n; }), 1);
   await page.click('#teJoinBtn');
   await page.waitForFunction(()=> document.querySelectorAll('#tripTrackList .trip-track-row').length === 1);
   assert.match((await rows())[0], /Eiger trail \(part 2\).*4\.3 km/);

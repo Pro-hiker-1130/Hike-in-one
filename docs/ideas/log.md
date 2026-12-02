@@ -3,6 +3,20 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-02 — polish
+
+Looked at: the track editor's Trim, Split and Join tabs on a 390 px
+phone. Trim and Split show what will change on the small map, but Join
+only showed the current track, so you had to trust the menu's name and
+date to pick the right track to join.
+Changed: on the Join tab the selected track is drawn on the map as a
+purple dashed line (with its name on hover), and the map fits both
+tracks; picking another track in the menu redraws and refits. Nothing
+changes until "Join tracks" is pressed. The track editor e2e test
+checks the dashed line. Service worker cache `waypoints-v92`. All tests
+pass: 64 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-01 — research
 
 Looked at: getting to the start of a hike. AllTrails' Directions

@@ -47,7 +47,7 @@ function setTrackEditorTab(name){
   });
   document.querySelectorAll('#trackEditModalOverlay .te-panel').forEach(p=>{ p.hidden = p.dataset.panel !== name; });
   if(name === 'split') teClampSplit();
-  teDrawPreview(false);
+  teDrawPreview(name === 'join');
 }
 function teActiveTab(){
   const b = document.querySelector('#trackEditModalOverlay .te-tab.active');
@@ -131,7 +131,18 @@ function teDrawPreview(fit){
       const s = +document.getElementById('teSplitAt').value;
       L.circleMarker(t.points[s], {radius:7, color:'#fff', weight:2, fillColor:'#C4501C', fillOpacity:1}).bindTooltip('Split here').addTo(teLayers);
     }
-    if(fit) teMap.fitBounds(line.getBounds(), {padding:[16,16]});
+    // Join: the track to add, dashed in a second colour, so you can see
+    // where it lies before joining.
+    const bounds = line.getBounds();
+    if(teActiveTab() === 'join'){
+      const other = tracks.find(x => x.id === document.getElementById('teJoinSelect').value);
+      if(other && other.points && other.points.length > 1){
+        const joinLine = L.polyline(other.points, {color:'#6A4C93', weight:4, opacity:0.85, dashArray:'7 6'})
+          .bindTooltip('To join: ' + other.name).addTo(teLayers);
+        bounds.extend(joinLine.getBounds());
+      }
+    }
+    if(fit) teMap.fitBounds(bounds, {padding:[16,16]});
   }
   if(teActiveTab() === 'split'){
     const s = +document.getElementById('teSplitAt').value;
@@ -293,5 +304,6 @@ document.querySelectorAll('#trackEditModalOverlay .te-tab').forEach(b=>{
 document.getElementById('teSplitAt').addEventListener('input', ()=>teDrawPreview(false));
 document.getElementById('teSplitBtn').addEventListener('click', splitTrack);
 document.getElementById('teJoinBtn').addEventListener('click', joinTrack);
+document.getElementById('teJoinSelect').addEventListener('change', ()=> teDrawPreview(true));
 document.getElementById('teDeleteBtn').addEventListener('click', deleteTrackFromEditor);
 document.getElementById('teDownloadBtn').addEventListener('click', downloadTrackGpx);
