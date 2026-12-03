@@ -3,6 +3,25 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-03 — research
+
+Looked at: the Ten Essentials, first published by The Mountaineers in
+1974 and now grouped as "systems" by REI and Leave No Trace:
+navigation, headlamp, sun protection, first aid, knife (or repair kit),
+fire, emergency shelter, extra food, extra water and extra clothes.
+Budget used: 1 search, 0 fetches.
+Changed: a planned trip with gear adds an "Essentials:" line to its
+planning card, naming the systems with nothing packed yet ("nothing
+packed yet for navigation, a headlamp and fire — part of the Ten
+Essentials for any trip"), or "all ten covered". A system counts as
+packed when an item's category fits (Navigation, Safety for first aid,
+Shelter, Food, Water, Clothing) or its name does (map, headlamp,
+sunscreen, knife, lighter, bivy, bottle and the like). The packing e2e
+test checks both messages. Service worker cache `waypoints-v93`. All
+tests pass: 64 unit, 68 e2e.
+For the owner: the name matching is a best guess (e.g. "hat" counts as
+sun protection); say if any category should count differently.
+
 ## 2026-12-02 — polish
 
 Looked at: the track editor's Trim, Split and Join tabs on a 390 px

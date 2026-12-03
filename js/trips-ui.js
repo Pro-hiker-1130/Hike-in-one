@@ -675,6 +675,14 @@ function renderTripGear(trip){
   renderTripFoodPlan(trip, gearList);
   renderTripWaterPlan(trip);
   renderTripSleepCheck(trip);
+  const ess = document.getElementById('tripEssentials');
+  ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
+  if(!ess.hidden){
+    const missing = tripMissingEssentials(trip);
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length-1];
+    planLine(ess, missing.length ? 'Essentials: nothing packed yet for ' + list(missing) + ' — part of the Ten Essentials for any trip.'
+      : 'Essentials: all ten covered.');
+  }
 
   // Planned trips: gear past (or near) the lifespan you set gets a warning,
   // before it's on the trail — the same wear the Gear Room cards show.

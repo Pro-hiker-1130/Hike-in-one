@@ -269,6 +269,21 @@ test('trips: packing mode ticks gear off with big rows and keeps the ticks', { s
   // Shelter 1219 g + pack 1212 g are base; the quilt is set to worn here.
   await page.evaluate(()=>{ gearItems.find(g => g.id === 'g2').packRole = 'worn'; renderTripDetail(); });
   assert.equal(await text(page, '#tripPackSplit'), 'Base 2.4 kgWorn 640 gConsumable —');
+  // The Ten Essentials: only shelter is packed so far.
+  assert.equal(await text(page, '#tripEssentials'), 'Essentials: nothing packed yet for navigation, a headlamp, sun protection, first aid, ' +
+    'a knife or repair kit, fire, extra food, extra water and extra clothes — part of the Ten Essentials for any trip.');
+  const allTen = await page.evaluate(()=>{
+    const extra = [['Topo map', 'Navigation'], ['Headlamp', 'Electronics'], ['Sunscreen', 'Hygiene'], ['First aid kit', 'Safety'], ['Pocket knife', 'Other'],
+      ['Mini lighter', 'Other'], ['Trail mix', 'Food'], ['Water bottle', 'Water'], ['Fleece', 'Clothing']].map(([name, category], i) =>
+      ({ id: 'e' + i, name, category, weightGrams: 50, quantity: 1, status: 'active' }));
+    gearItems.push(...extra);
+    const tr = trips.find(x => x.id === 'trip_pack'), before = tr.gearIds.slice();
+    tr.gearIds = before.concat(extra.map(g => g.id)); renderTripDetail();
+    const out = document.getElementById('tripEssentials').textContent;
+    tr.gearIds = before; gearItems.splice(gearItems.length - extra.length); renderTripDetail();
+    return out;
+  });
+  assert.equal(allTen, 'Essentials: all ten covered.');
   assert.ok(await page.isHidden('#tripBaseCompare'), 'no earlier trip to compare with');
   await page.evaluate(async ()=>{
     trips.push({ id: 'tb1', name: 'Old loop', trackIds: [], gearIds: ['g0', 'g1', 'g3'], status: 'completed', date: '2029-05-01', createdAt: 2 },

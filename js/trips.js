@@ -175,6 +175,25 @@ function tripBaseCompare(trip){
   });
   return prev ? { prev, diff: base - tripWeightSplit(prev).base } : null;
 }
+// The Ten Essentials (The Mountaineers; REI's "systems"): what to carry on
+// every trip. Each counts as packed when an item's category or name fits.
+const TEN_ESSENTIALS = [
+  ['navigation', ['Navigation'], /\b(map|compass|gps|inreach|plb|beacon|altimeter)\b/i],
+  ['a headlamp', [], /head ?lamp|head torch|\btorch\b|flashlight|lantern/i],
+  ['sun protection', [], /\bsun|sunscreen|sunglass|\bhat\b|\bcap\b|spf/i],
+  ['first aid', ['Safety'], /first.?aid|\bmed(ical|kit)|bandage|blister/i],
+  ['a knife or repair kit', [], /knife|multi.?tool|leatherman|repair/i],
+  ['fire', [], /lighter|match(es)?\b|fire|ferro/i],
+  ['emergency shelter', ['Shelter'], /bivy|bivvy|tarp|emergency blanket|space blanket|\btent\b/i],
+  ['extra food', ['Food'], null],
+  ['extra water', ['Water'], /bottle|bladder|water|filter/i],
+  ['extra clothes', ['Clothing'], null],
+];
+function tripMissingEssentials(trip){
+  const items = tripGearItemsList(trip);
+  return TEN_ESSENTIALS.filter(([, cats, re]) =>
+    !items.some(g => cats.includes(g.category) || (re && re.test(g.name + ' ' + (g.model || ''))))).map(([label]) => label);
+}
 // Food to carry, by the usual rule of about 700–900 g of food a day, set
 // against the food the trip already has (the Food category).
 const FOOD_G_PER_DAY = [700, 900];
