@@ -163,3 +163,8 @@ pin down to "Skipped" with a reason.
 - Tarptent Stratospire 1: no confirmed weight found.
 - Patagonia Nano Puff Hoody: one REI figure of 14.1 oz that may belong to an older version.
 - Smartwool Merino 250 Baselayer Bottom: single retailer figure.
+- Big Agnes Blacktail 2: minimum trail weight listings range from 3 lb 7 oz to 5 lb.
+- Patagonia Storm10 Jacket: only one review source (235 to 264 g).
+- Zpacks Offset Duplex: no weight found.
+- Montane Spirit Lite Waterproof Trousers: no weight listed.
+- Arc'teryx Zeta SL Jacket: already in the catalog.
