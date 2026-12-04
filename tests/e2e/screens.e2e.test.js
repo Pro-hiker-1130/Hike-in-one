@@ -279,11 +279,12 @@ test('trips: packing mode ticks gear off with big rows and keeps the ticks', { s
     gearItems.push(...extra);
     const tr = trips.find(x => x.id === 'trip_pack'), before = tr.gearIds.slice();
     tr.gearIds = before.concat(extra.map(g => g.id)); renderTripDetail();
-    const out = document.getElementById('tripEssentials').textContent;
+    const el = document.getElementById('tripEssentials'), out = [el.textContent, el.classList.contains('needs-attention')];
     tr.gearIds = before; gearItems.splice(gearItems.length - extra.length); renderTripDetail();
     return out;
   });
-  assert.equal(allTen, 'Essentials: all ten covered.');
+  assert.deepEqual(allTen, ['Essentials: all ten covered.', false], 'nothing to act on: no amber mark');
+  assert.ok(await page.$eval('#tripEssentials', el => el.classList.contains('needs-attention')), 'missing essentials are marked');
   assert.ok(await page.isHidden('#tripBaseCompare'), 'no earlier trip to compare with');
   await page.evaluate(async ()=>{
     trips.push({ id: 'tb1', name: 'Old loop', trackIds: [], gearIds: ['g0', 'g1', 'g3'], status: 'completed', date: '2029-05-01', createdAt: 2 },

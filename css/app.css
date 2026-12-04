@@ -915,6 +915,9 @@ label.ghost-btn{display:inline-flex;align-items:center;cursor:pointer;}
 .trip-plan-notes > .food-plan{margin:0;padding:9px 0;line-height:1.45;}
 .trip-plan-notes > p:not([hidden]) ~ p:not([hidden]){border-top:1px solid var(--line);}
 .trip-plan-notes strong{font-weight:600;color:var(--parchment);}
+/* The dot is read out as "Check:" (CSS alt text), the line's own text stays as it is. */
+.trip-plan-notes .needs-attention strong::before{content:"" / "Check: ";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;
+  background:#D08A1E;vertical-align:1px;box-shadow:0 0 0 3px rgba(208,138,30,0.18);}
 /* Worn gear on a planned trip */
 .gear-wear-warning{margin:0 0 10px;padding:8px 12px;border-radius:8px;font-size:13px;color:#7A2E0E;background:#F6E3D8;}
 .gear-wear-warning[hidden]{display:none;}

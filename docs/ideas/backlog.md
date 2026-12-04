@@ -87,6 +87,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-01 — Directions to a planned trip's start; track buttons two to a row on phones (research)
 - 2026-12-02 — Track editor shows the track to join on its map (polish)
 - 2026-12-03 — Ten Essentials check on a planned trip's gear (research)
+- 2026-12-04 — Planning lines that need action get an amber mark (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

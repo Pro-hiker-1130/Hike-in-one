@@ -681,7 +681,7 @@ function renderTripGear(trip){
     const missing = tripMissingEssentials(trip);
     const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length-1];
     planLine(ess, missing.length ? 'Essentials: nothing packed yet for ' + list(missing) + ' — part of the Ten Essentials for any trip.'
-      : 'Essentials: all ten covered.');
+      : 'Essentials: all ten covered.', missing.length > 0);
   }
 
   // Planned trips: gear past (or near) the lifespan you set gets a warning,
@@ -753,11 +753,14 @@ function renderTripWaterPlan(trip){
 }
 
 // A planning line with its lead-in in bold: "Water:" then the rest.
-function planLine(el, text){
+// attention: something to act on (too little food, a bag rated too warm,
+// missing essentials) gets an amber dot, so it stands out from plain info.
+function planLine(el, text, attention){
   const i = text.indexOf(':') + 1;
   const lead = document.createElement('strong');
   lead.textContent = text.slice(0, i);
   el.replaceChildren(...(i ? [lead, text.slice(i)] : [text]));
+  el.classList.toggle('needs-attention', !!attention);
 }
 
 // The packed sleep system's rating against the forecast low: a bag or
@@ -775,7 +778,7 @@ function renderTripSleepCheck(trip){
   planLine(el, 'Sleep: ' + best.g.name + ' is rated to ' + r(best.c) + (best.c <= low - 3
     ? ', comfortably below the forecast low of ' + r(low) + '.'
     : best.c <= low ? ', just below the forecast low of ' + r(low) + ' — aim a little lower if you sleep cold.'
-    : ', above the forecast low of ' + r(low) + ' — bring a warmer bag or extra layers.'));
+    : ', above the forecast low of ' + r(low) + ' — bring a warmer bag or extra layers.'), best.c > low);
 }
 
 function renderTripFoodPlan(trip, gearList){
@@ -791,7 +794,7 @@ function renderTripFoodPlan(trip, gearList){
     short: 'Packed so far: ' + formatWeight(f.packedG) + ', ' + formatWeight(f.low - f.packedG) + ' short.',
     right: 'Packed: ' + formatWeight(f.packedG) + ', about right.',
     plenty: 'Packed: ' + formatWeight(f.packedG) + ', more than you\'ll likely eat.',
-  }[f.verdict]);
+  }[f.verdict], f.verdict === 'short' || (f.verdict === 'none' && gearList.length > 0));
 }
 
 function togglePacked(trip, gearId){

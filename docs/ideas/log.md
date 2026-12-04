@@ -3,6 +3,22 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-04 — polish
+
+Looked at: a planned trip's planning card on a 390 px phone, with a
+forecast, a warm-rated quilt and a short food list. After the recent
+research days it has six lines (big three, base weight, food, water,
+sleep, essentials) all in the same grey, so the ones asking you to do
+something didn't stand out from plain information.
+Changed: lines that need action get a small amber dot before their bold
+lead-in: food that's short (or none packed), a sleep system rated above
+the forecast low, and missing Ten Essentials. Screen readers hear the
+dot as "Check:" (CSS alternative text), and the line's text is
+unchanged. The packing e2e test checks the mark comes and goes. Service
+worker cache `waypoints-v94`. All tests pass: 64 unit, 68 e2e. Budget
+used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-03 — research
 
 Looked at: the Ten Essentials, first published by The Mountaineers in
