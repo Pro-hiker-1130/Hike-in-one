@@ -168,3 +168,8 @@ pin down to "Skipped" with a reason.
 - Zpacks Offset Duplex: no weight found.
 - Montane Spirit Lite Waterproof Trousers: no weight listed.
 - Arc'teryx Zeta SL Jacket: already in the catalog.
+- Black Diamond Distance tent: no weight found.
+- Outdoor Research Helium Down Hoodie: weights differ by version (436 g and 459 g).
+- Arc'teryx Proton Hoody: listings differ by year and size (about 400 to 415 g).
+- Patagonia Micro D Pullover: no weight found.
+- Big Agnes Fly Creek HV UL2: already in the catalog.
