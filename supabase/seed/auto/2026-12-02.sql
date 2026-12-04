@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Durston', 'X-Mid Pro 1', null, 'Shelter', 465, '{"capacity_persons": 1}', 'Dyneema one-person trekking-pole tent. Listed weight is the brand figure for the tent body alone; poles, stakes and sacks are extra, and a reviewer weighed 593 g for the full kit.', 'https://www.alloutdoor.com/?p=472365', 'seed'),
+('Patagonia', 'Torrentshell 3L Pants', 'Men''s, regular', 'Clothing', 335, '{"waterproof": true}', 'Waterproof rain pants. Listed weight is 335 g from two sources; Public Lands lists 309 g and a reviewer weighed 306 g in a men''s small.', 'https://www.sportsbasement.com/products/torrentshell-3l-pants', 'seed'),
+('Rab', 'Microlight Vest', 'Men''s M', 'Clothing', 298, '{"waterproof": false, "insulation": "down"}', 'Down vest. Listed weight is 298 g for a men''s medium from two retailers; Rab lists 317 g.', 'https://www.sportsbasement.com/products/microlight-vest', 'seed')
+on conflict (normalized_key) do nothing;

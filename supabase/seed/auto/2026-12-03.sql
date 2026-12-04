@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Zpacks', 'Plex Solo Lite', null, 'Shelter', 334, '{"capacity_persons": 1}', 'Ultralight Dyneema one-person trekking-pole tent. Listed weight is the brand figure of 11.8 oz without the required pole and stakes; the pole adds about 80 g.', 'https://www.zpacks.com/collections/lite-collection', 'seed'),
+('Nemo', 'Hornet OSMO 3P', null, 'Shelter', 1280, '{"capacity_persons": 3}', 'Ultralight three-person tent. Listed weight is the minimum weight (2 lb 13 oz) given by several retailers; packed weight is about 1.49 kg.', 'https://www.campman.com/activities/camp-hike/nemo-hornet-osmo-3p-tent/', 'seed'),
+('Patagonia', 'Houdini Air Jacket', 'Men''s', 'Clothing', 116, '{"waterproof": false}', 'Ultralight wind jacket. Listed weight is 4.1 oz as given by REI and Matador; the regular Houdini is about 105 g.', 'https://rei.com/product/143469/patagonia-houdini-air-jacket-mens', 'seed'),
+('Mountain Equipment', 'Zeno FZ Pants', 'Men''s', 'Clothing', 230, '{"waterproof": true}', 'Lightweight full-zip waterproof overtrousers. Listed weight is 230 g from several retailers.', 'https://www.alpinetrek.co.uk/mountain-equipment-zeno-fullzip-pant-waterproof-trousers/', 'seed')
+on conflict (normalized_key) do nothing;
