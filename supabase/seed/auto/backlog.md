@@ -173,3 +173,8 @@ pin down to "Skipped" with a reason.
 - Arc'teryx Proton Hoody: listings differ by year and size (about 400 to 415 g).
 - Patagonia Micro D Pullover: no weight found.
 - Big Agnes Fly Creek HV UL2: already in the catalog.
+- Mountain Hardwear Nimbus UL 1 and 2: listed weights differ (770 and 933 g for the UL 1, with no brand figure).
+- Black Diamond Spotlight tent: no weight found.
+- Marmot Minimalist Jacket: listings range from about 340 to 420 g by version.
+- Columbia Titan Pass jackets: no weight found.
+- Montbell Superior Down Jacket: no weight found.
