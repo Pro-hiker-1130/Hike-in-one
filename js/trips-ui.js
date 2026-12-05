@@ -629,6 +629,7 @@ function setTripDailyKm(){
   });
   renderTripFoodPlan(trip, tripGearItemsList(trip));
   renderTripWaterPlan(trip);
+  renderTripAltitude(trip);
 }
 
 // ---- Trip gear, with a packing mode ----
@@ -675,6 +676,7 @@ function renderTripGear(trip){
   renderTripFoodPlan(trip, gearList);
   renderTripWaterPlan(trip);
   renderTripSleepCheck(trip);
+  renderTripAltitude(trip);
   const ess = document.getElementById('tripEssentials');
   ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
   if(!ess.hidden){
@@ -779,6 +781,21 @@ function renderTripSleepCheck(trip){
     ? ', comfortably below the forecast low of ' + r(low) + '.'
     : best.c <= low ? ', just below the forecast low of ' + r(low) + ' — aim a little lower if you sleep cold.'
     : ', above the forecast low of ' + r(low) + ' — bring a warmer bag or extra layers.'), best.c > low);
+}
+
+// High routes: altitude illness is possible from about 2,450 m, mostly
+// when sleeping high; above 3,000 m, sleeping altitude should rise by no
+// more than 500 m a day (CDC Yellow Book; rest day every 3–4 days).
+function renderTripAltitude(trip){
+  const el = document.getElementById('tripAltitude');
+  const profile = tripPlannedProfile(tripTracks(trip));
+  const top = profile.length ? Math.max(...profile.map(p => p[1])) : 0;
+  el.hidden = tripStatus(trip) !== 'planned' || top < 2450;
+  if(el.hidden) return;
+  const days = trip.dailyKm > 0 ? TrackCore.splitDays(profile, trip.dailyKm).length : 1;
+  planLine(el, 'Altitude: the route reaches ' + Math.round(top).toLocaleString('en-US') + ' m. ' + (top >= 3000 && days > 1
+    ? 'Above 3,000 m, sleep no more than 500 m higher each night, with a rest day every 3–4 days.'
+    : 'Altitude sickness is possible from about 2,500 m, mostly when you sleep high — go up slowly and head down if you feel unwell.'));
 }
 
 function renderTripFoodPlan(trip, gearList){

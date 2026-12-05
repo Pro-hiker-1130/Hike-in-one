@@ -3,6 +3,26 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-05 — research
+
+Looked at: altitude guidance for hikers. The CDC Yellow Book says
+unacclimatised people sleeping at about 2,450 m or higher are at risk
+of altitude illness, that above 3,000 m sleeping altitude should rise
+by no more than 500 m a day, and that day trips that come down for the
+night are much easier on the body; UK TravelHealthPro and MSD Manuals
+add a rest day every 3–4 days. Budget used: 1 search, 0 fetches.
+Changed: a planned route that reaches 2,450 m or more adds an
+"Altitude:" line to the planning card with its highest point. A
+multi-day route above 3,000 m gets "sleep no more than 500 m higher
+each night, with a rest day every 3–4 days"; otherwise "altitude
+sickness is possible from about 2,500 m, mostly when you sleep high —
+go up slowly and head down if you feel unwell". It updates with the
+daily distance. It is information, not a warning mark. The days e2e
+test checks both texts and that a low route has none. Service worker
+cache `waypoints-v95`. All tests pass: 64 unit, 68 e2e.
+For the owner: this is general guidance, not medical advice; say if
+you'd like the wording softer or a link to the CDC page.
+
 ## 2026-12-04 — polish
 
 Looked at: a planned trip's planning card on a 390 px phone, with a

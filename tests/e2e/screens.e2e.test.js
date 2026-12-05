@@ -384,6 +384,19 @@ test('trips: a planned route splits into days of about the chosen distance', { s
   assert.equal(await page.locator('#tripTrackList .ele-steep').count(), 0);
   // ...and for the longest day once it is.
   assert.equal(await text(page, '#tripWaterPlan'), 'Water: about 2.5 L on the longest day (4 h 35 min of walking) — up to 4.5 L in heat or on hard climbs. Plan where to refill.');
+  // A high route gets an altitude note (this one tops out at 1,500 m: none).
+  assert.ok(await page.isHidden('#tripAltitude'));
+  const alt = await page.evaluate(()=>{
+    const t = tracks.find(x => x.id === 't_route'), before = t.profile, tr = trips.find(x => x.id === 'trip_days');
+    t.profile = [[0, 2000], [10, 3200], [20, 2800], [32, 2800]];
+    renderTripDetail(); const multi = document.getElementById('tripAltitude').textContent;
+    const daily = tr.dailyKm; delete tr.dailyKm; renderTripDetail(); const single = document.getElementById('tripAltitude').textContent;
+    tr.dailyKm = daily; t.profile = before; renderTripDetail();
+    return [multi, single];
+  });
+  assert.deepEqual(alt, ['Altitude: the route reaches 3,200 m. Above 3,000 m, sleep no more than 500 m higher each night, with a rest day every 3–4 days.',
+    'Altitude: the route reaches 3,200 m. Altitude sickness is possible from about 2,500 m, mostly when you sleep high — go up slowly and head down if you feel unwell.']);
+  assert.ok(await page.isHidden('#tripAltitude'), 'back to the low route');
   // Food for those days, against the food packed.
   assert.equal(await text(page, '#tripFoodPlan'), 'Food for 2 days: about 1.4–1.8 kg. No food in the gear list yet.');
   await page.evaluate(()=>{
