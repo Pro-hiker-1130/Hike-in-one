@@ -178,3 +178,7 @@ pin down to "Skipped" with a reason.
 - Marmot Minimalist Jacket: listings range from about 340 to 420 g by version.
 - Columbia Titan Pass jackets: no weight found.
 - Montbell Superior Down Jacket: no weight found.
+- Tarptent Aeon Li and Rainbow Li: no Tarptent page found, and body weight and full kit weights differ.
+- Hyperlite Mountain Gear Echo II: system weight is only the sum of reviewer component weights.
+- Patagonia Capilene Cool Lightweight Shirt: single REI figure, sizes not stated.
+- Patagonia Down Sweater Vest: no weight found.
