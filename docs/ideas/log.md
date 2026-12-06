@@ -3,6 +3,21 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-06 — polish
+
+Looked at: the planning card on a 390 px phone with a short food list,
+a quilt rated too warm and missing essentials. The amber-marked lines
+could sit below four lines of plain information (big three, base
+weight, water, altitude), so the things to act on were easy to miss.
+Changed: whenever a line updates, lines that need action move to the
+top of the card and the rest keep their usual order. It reorders the
+page itself, not just the look, so screen readers and the divider
+lines follow it. The packing e2e test checks which lines lead, before
+and after packing the Ten Essentials. Service worker cache
+`waypoints-v96`. All tests pass: 64 unit, 68 e2e. Budget used:
+0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-05 — research
 
 Looked at: altitude guidance for hikers. The CDC Yellow Book says

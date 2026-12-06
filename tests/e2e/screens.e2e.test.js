@@ -279,11 +279,14 @@ test('trips: packing mode ticks gear off with big rows and keeps the ticks', { s
     gearItems.push(...extra);
     const tr = trips.find(x => x.id === 'trip_pack'), before = tr.gearIds.slice();
     tr.gearIds = before.concat(extra.map(g => g.id)); renderTripDetail();
-    const el = document.getElementById('tripEssentials'), out = [el.textContent, el.classList.contains('needs-attention')];
+    const first = () => [...document.querySelectorAll('.trip-plan-notes > p')].find(p => !p.hidden).id;
+    const el = document.getElementById('tripEssentials'), out = [el.textContent, el.classList.contains('needs-attention'), first()];
     tr.gearIds = before; gearItems.splice(gearItems.length - extra.length); renderTripDetail();
     return out;
   });
-  assert.deepEqual(allTen, ['Essentials: all ten covered.', false], 'nothing to act on: no amber mark');
+  assert.deepEqual(allTen, ['Essentials: all ten covered.', false, 'tripFoodPlan'], 'essentials done: no amber mark; the food (still short) now leads');
+  // Lines to act on come first in the card.
+  assert.deepEqual(await page.$eval('.trip-plan-notes', c => [...c.children].filter(p => !p.hidden).slice(0, 2).map(p => p.id)), ['tripFoodPlan', 'tripEssentials']);
   assert.ok(await page.$eval('#tripEssentials', el => el.classList.contains('needs-attention')), 'missing essentials are marked');
   assert.ok(await page.isHidden('#tripBaseCompare'), 'no earlier trip to compare with');
   await page.evaluate(async ()=>{

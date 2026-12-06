@@ -763,6 +763,15 @@ function planLine(el, text, attention){
   lead.textContent = text.slice(0, i);
   el.replaceChildren(...(i ? [lead, text.slice(i)] : [text]));
   el.classList.toggle('needs-attention', !!attention);
+  // Lines to act on first, the rest in their usual order (the page order,
+  // so screen readers and the dividers follow it too).
+  const card = el.parentElement;
+  if(card && card.classList.contains('trip-plan-notes')){
+    if(!card.dataset.order) card.dataset.order = Array.from(card.children).map(c => c.id).join(' ');
+    const base = card.dataset.order.split(' ').map(id => document.getElementById(id));
+    base.filter(c => c.classList.contains('needs-attention')).concat(base.filter(c => !c.classList.contains('needs-attention')))
+      .forEach(c => card.appendChild(c));
+  }
 }
 
 // The packed sleep system's rating against the forecast low: a bag or
