@@ -182,3 +182,8 @@ pin down to "Skipped" with a reason.
 - Hyperlite Mountain Gear Echo II: system weight is only the sum of reviewer component weights.
 - Patagonia Capilene Cool Lightweight Shirt: single REI figure, sizes not stated.
 - Patagonia Down Sweater Vest: no weight found.
+- MSR Access 2: only an REI figure (3 lb 10 oz) for an earlier version.
+- Nemo Dragonfly OSMO 1P: figures differ by version (1.0 kg and 1.15 kg).
+- Patagonia Nano Puff Vest: single REI figure, size not stated.
+- Zpacks Vertice Rain Pants: Zpacks and CleverHiker figures differ and men's and women's are mixed.
+- Arc'teryx Squamish Hoody: already in the catalog.

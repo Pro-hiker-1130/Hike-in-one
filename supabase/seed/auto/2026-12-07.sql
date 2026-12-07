@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Vaude', 'Taurus UL 2P', null, 'Shelter', 1640, '{"capacity_persons": 2}', 'Lightweight two-person mountain tent. Listed weight is the brand minimum weight; the brand total weight is 1,940 g and one retailer lists 1,890 g.', 'https://www.vaude.com/nl/en/12310-taurus-ul-2-persons-mountain-tent.html', 'seed'),
+('Vaude', 'Taurus SUL 1P', null, 'Shelter', 1040, '{"capacity_persons": 1}', 'Lightweight one-person tent. Listed weight is the brand minimum weight; the total weight is 1,250 g.', 'https://www.vaude.com/be/en/15896-taurus-sul-1-person-lightweight-tent.html', 'seed'),
+('Fjällräven', 'Abisko Lite 1', null, 'Shelter', 1380, '{"capacity_persons": 1}', 'Lightweight one-person tunnel tent. Listed weight is the brand minimum weight; the total weight is 1,650 g.', 'https://www.fjallraven.com/us/en-us/bags-gear/tents-sleeping-bags/tents/abisko-lite-1/', 'seed'),
+('Montbell', 'Versalite Pants', 'Men''s', 'Clothing', 91, '{"waterproof": true}', 'Ultralight waterproof pants. Listed weight is 3.2 oz from CleverHiker and Adventure Alan; a men''s medium was weighed at 3.3 oz and an XL at 3.7 oz.', 'https://www.adventurealan.com/product/montbell-versalite-pants/', 'seed')
+on conflict (normalized_key) do nothing;
