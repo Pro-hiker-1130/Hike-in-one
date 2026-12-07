@@ -90,6 +90,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-04 — Planning lines that need action get an amber mark (polish)
 - 2026-12-05 — Altitude note for planned routes above about 2,500 m (research)
 - 2026-12-06 — Planning lines that need action come first (polish)
+- 2026-12-07 — Thunderstorm and strong-wind line from the trip forecast (research)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

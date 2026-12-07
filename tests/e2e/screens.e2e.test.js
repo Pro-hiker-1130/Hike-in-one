@@ -460,6 +460,20 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   }, rating);
   assert.equal(await sleep('5°C'), 'Sleep: Revelation 20 is rated to 5 °C, above the forecast low of 4 °C — bring a warmer bag or extra layers.');
   assert.equal(await sleep('-2 C'), 'Sleep: Revelation 20 is rated to −2 °C, comfortably below the forecast low of 4 °C.');
+  // Storms and strong wind: none in this forecast (wind up to 32 km/h)...
+  assert.ok(await page.isHidden('#tripWeatherCheck'));
+  // ...but thunder on day 1 and 70 km/h on day 2 get a marked line.
+  const stormy = await page.evaluate(()=>{
+    const d = tripForecastDaily['trip_wx'], keep = [d.weather_code, d.wind_speed_10m_max];
+    d.weather_code = [95, 3]; d.wind_speed_10m_max = [30, 70.4];
+    renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    const el = document.getElementById('tripWeatherCheck'), out = [el.textContent.replace(/on \w{3} \d+ \w{3} \d{4}/g, 'on DAY'), el.classList.contains('needs-attention')];
+    [d.weather_code, d.wind_speed_10m_max] = keep; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    return out;
+  });
+  assert.deepEqual(stormy, ['Weather: thunderstorms possible on DAY — aim to be off ridges and summits by early afternoon; ' +
+    'wind up to 70 km/h on DAY, enough to knock you off balance on exposed ground, and summits are often windier.', true]);
+  assert.ok(await page.isHidden('#tripWeatherCheck'), 'calm again');
   assert.deepEqual(asked, [['46.02', '7.75', soon, isoInDays(4)]], 'only the rounded start point and the dates are sent');
   await page.evaluate(()=> renderTripDetail());
   assert.equal(asked.length, 1, 're-rendering does not ask again');

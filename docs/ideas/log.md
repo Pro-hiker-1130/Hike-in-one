@@ -3,6 +3,26 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-07 — research
+
+Looked at: wind and thunderstorm advice for hill walkers. The Met
+Office says about 30 mph (48 km/h) makes walking difficult and 40 mph
+(64 km/h) knocks walkers off balance; summits are often two or three
+times windier than the valleys, and there's no single safe cut-off. For
+thunder, guides (14ers, OS, Salomon) agree on being off summits and
+ridges before afternoon storms build. Budget used: 1 search, 0 fetches.
+Changed: when a planned trip's forecast has a thunderstorm day or wind
+of 48 km/h or more, its planning card gets an amber-marked "Weather:"
+line naming the day: "thunderstorms possible on Fri 4 Dec — aim to be
+off ridges and summits by early afternoon" and/or "wind up to 70 km/h
+on Sat 5 Dec, enough to knock you off balance (or: which makes walking
+hard) on exposed ground, and summits are often windier". Like other
+lines to act on, it moves to the top of the card. The forecast e2e test
+checks a calm forecast (no line) and a stormy, windy one. Service
+worker cache `waypoints-v97`. All tests pass: 64 unit, 68 e2e.
+For the owner: the forecast is for the route's start point, not the
+summit; the line says summits are often windier for that reason.
+
 ## 2026-12-06 — polish
 
 Looked at: the planning card on a 390 px phone with a short food list,

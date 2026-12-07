@@ -441,6 +441,8 @@ const forecastCache = new Map();
 const tripForecastHigh = {};
 // tripId -> the lowest forecast night temperature over the trip's days (°C).
 const tripForecastLow = {};
+// tripId -> the forecast's daily data, for the storm and wind check.
+const tripForecastDaily = {};
 const WEATHER_WORDS = [[0,'Clear'],[1,'Mostly clear'],[2,'Partly cloudy'],[3,'Cloudy'],[48,'Fog'],[57,'Drizzle'],
   [67,'Rain'],[77,'Snow'],[82,'Showers'],[86,'Snow showers'],[99,'Thunderstorms']];
 function weatherWord(code){ const w = WEATHER_WORDS.find(([max]) => code <= max); return w ? w[1] : ''; }
@@ -498,7 +500,8 @@ function renderTripWeather(trip, tks){
     tripForecastHigh[trip.id] = highs.length ? Math.max(...highs) : null;
     const lows = (d.temperature_2m_min || []).filter(v => v != null);
     tripForecastLow[trip.id] = lows.length ? Math.min(...lows) : null;
-    if(currentTripId === trip.id){ renderTripWaterPlan(trip); renderTripSleepCheck(trip); }
+    tripForecastDaily[trip.id] = d;
+    if(currentTripId === trip.id){ renderTripWaterPlan(trip); renderTripSleepCheck(trip); renderTripWeatherCheck(trip); }
     const r = v => v == null ? '–' : Math.round(v);
     el.innerHTML = '<p class="section-label trip-weather-title">Forecast at the start</p>';
     d.time.forEach((iso, i)=>{
@@ -677,6 +680,7 @@ function renderTripGear(trip){
   renderTripWaterPlan(trip);
   renderTripSleepCheck(trip);
   renderTripAltitude(trip);
+  renderTripWeatherCheck(trip);
   const ess = document.getElementById('tripEssentials');
   ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
   if(!ess.hidden){
@@ -805,6 +809,28 @@ function renderTripAltitude(trip){
   planLine(el, 'Altitude: the route reaches ' + Math.round(top).toLocaleString('en-US') + ' m. ' + (top >= 3000 && days > 1
     ? 'Above 3,000 m, sleep no more than 500 m higher each night, with a rest day every 3–4 days.'
     : 'Altitude sickness is possible from about 2,500 m, mostly when you sleep high — go up slowly and head down if you feel unwell.'));
+}
+
+// Storms and strong wind in the forecast: about 48 km/h makes walking hard
+// and 64 km/h knocks you off balance (Met Office), more on summits; with
+// thunder, be off ridges and summits before afternoon storms build.
+function renderTripWeatherCheck(trip){
+  const el = document.getElementById('tripWeatherCheck');
+  const d = tripForecastDaily[trip.id];
+  const day = i => friendlyDate(d.time[i]);
+  const storm = d ? d.time.findIndex((t, i) => [95, 96, 99].includes(d.weather_code[i])) : -1;
+  let windy = -1;
+  if(d) d.time.forEach((t, i) => { if(d.wind_speed_10m_max[i] >= 48 && (windy < 0 || d.wind_speed_10m_max[i] > d.wind_speed_10m_max[windy])) windy = i; });
+  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0);
+  if(el.hidden) return;
+  const parts = [];
+  if(storm >= 0) parts.push('thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
+  if(windy >= 0){
+    const w = Math.round(d.wind_speed_10m_max[windy]);
+    parts.push('wind up to ' + w + ' km/h on ' + day(windy) + (w >= 64 ? ', enough to knock you off balance' : ', which makes walking hard') +
+      ' on exposed ground, and summits are often windier');
+  }
+  planLine(el, 'Weather: ' + parts.join('; ') + '.', true);
 }
 
 function renderTripFoodPlan(trip, gearList){
