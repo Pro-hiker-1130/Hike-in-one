@@ -187,3 +187,7 @@ pin down to "Skipped" with a reason.
 - Patagonia Nano Puff Vest: single REI figure, size not stated.
 - Zpacks Vertice Rain Pants: Zpacks and CleverHiker figures differ and men's and women's are mixed.
 - Arc'teryx Squamish Hoody: already in the catalog.
+- Forclaz MT900 2-person tunnel tent: listings range from 1.3 to 1.75 kg.
+- Montane Phase Waterproof Jacket: Montane and GO Outdoors figures differ (380 and 430 g).
+- Rab Microlight Alpine Down Jacket: near duplicate of the Microlight Alpine Jacket already in the catalog.
+- Alpkit Ordos 1, Mirage and Rab Electron Pro: no weight found.
