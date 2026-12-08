@@ -443,7 +443,13 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   await page.waitForSelector('#tripWeather .trip-weather-skeleton');
   assert.equal(await page.getAttribute('#tripWeather .trip-weather-skeleton', 'aria-label'), 'Loading the forecast');
   assert.equal(await page.locator('#tripWeather .trip-weather-skeleton span').count(), 2);
+  // A rated quilt is packed: its Sleep line appears when the forecast arrives, with a short fade-in.
+  await page.evaluate(()=>{ gearItems.find(g => g.id === 'g2').tempRating = '5°C'; trips.find(tr => tr.id === 'trip_wx').gearIds = ['g2']; renderTripDetail(); });
+  assert.ok(await page.isHidden('#tripSleepCheck'), 'no forecast yet');
   release();
+  await page.waitForSelector('#tripSleepCheck:not([hidden])');
+  assert.ok(await page.$eval('#tripSleepCheck', el => el.classList.contains('plan-line-in')));
+  await page.evaluate(()=>{ trips.find(tr => tr.id === 'trip_wx').gearIds = []; delete gearItems.find(g => g.id === 'g2').tempRating; renderTripDetail(); });
   await page.waitForSelector('#tripWeather .trip-weather-day');
   assert.equal(await page.locator('#tripWeather .trip-weather-skeleton').count(), 0, 'placeholders replaced');
   const days = await page.$$eval('#tripWeather .trip-weather-day', els => els.map(e => e.textContent));

@@ -3,6 +3,20 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-08 — polish
+
+Looked at: a planned trip's page while its forecast loads. When the
+forecast arrived, the Sleep and Weather lines popped into the planning
+card and, being lines to act on, jumped to the top, which was easy to
+miss or felt like the card glitched.
+Changed: lines that appear because the forecast arrived fade in and
+drop into place over 0.35 s. Lines already showing don't animate, and
+nothing moves with reduced motion. The forecast e2e test packs a rated
+quilt before the forecast is released and checks its Sleep line fades
+in. Service worker cache `waypoints-v98`. All tests pass: 64 unit,
+68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-07 — research
 
 Looked at: wind and thunderstorm advice for hill walkers. The Met

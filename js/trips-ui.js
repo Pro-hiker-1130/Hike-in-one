@@ -501,7 +501,14 @@ function renderTripWeather(trip, tks){
     const lows = (d.temperature_2m_min || []).filter(v => v != null);
     tripForecastLow[trip.id] = lows.length ? Math.min(...lows) : null;
     tripForecastDaily[trip.id] = d;
-    if(currentTripId === trip.id){ renderTripWaterPlan(trip); renderTripSleepCheck(trip); renderTripWeatherCheck(trip); }
+    if(currentTripId === trip.id){
+      // Lines that appear because the forecast arrived fade in, so the change is seen.
+      const ids = ['tripSleepCheck', 'tripWeatherCheck'], wasHidden = ids.filter(id => document.getElementById(id).hidden);
+      renderTripWaterPlan(trip); renderTripSleepCheck(trip); renderTripWeatherCheck(trip);
+      wasHidden.map(id => document.getElementById(id)).filter(e => !e.hidden).forEach(e=>{
+        e.classList.remove('plan-line-in'); void e.offsetWidth; e.classList.add('plan-line-in');
+      });
+    }
     const r = v => v == null ? '–' : Math.round(v);
     el.innerHTML = '<p class="section-label trip-weather-title">Forecast at the start</p>';
     d.time.forEach((iso, i)=>{
