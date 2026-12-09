@@ -191,3 +191,8 @@ pin down to "Skipped" with a reason.
 - Montane Phase Waterproof Jacket: Montane and GO Outdoors figures differ (380 and 430 g).
 - Rab Microlight Alpine Down Jacket: near duplicate of the Microlight Alpine Jacket already in the catalog.
 - Alpkit Ordos 1, Mirage and Rab Electron Pro: no weight found.
+- Six Moon Designs Gatewood Cape: single retailer figure (310 g) and bundle weights differ.
+- Outdoor Research Foray 3L (men's): sources range from 388 to 488 g by size.
+- Patagonia Torrentshell 3L Pullover: no clear weight found.
+- Arc'teryx Beta SL, Beta AR and Gamma MX: single or missing figures.
+- Durston Kakwa: no weight found.

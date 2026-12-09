@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Zpacks', 'Duplex Pro', null, 'Shelter', 544, '{"capacity_persons": 2}', 'Two-person Dyneema trekking-pole tent that replaced the Duplex Zip. Listed weight is the brand figure of 19.2 oz without poles and stakes; a freestanding kit adds weight.', 'https://zpacks.com/products/duplex-pro-tent', 'seed'),
+('Zpacks', 'Triplex Pro', null, 'Shelter', 616, '{"capacity_persons": 3}', 'Three-person Dyneema trekking-pole tent. Listed weight is the brand figure of 21.7 oz without poles and stakes.', 'https://zpacks.com/products/triplex-pro-tent', 'seed'),
+('Six Moon Designs', 'Skyscape Trekker', null, 'Shelter', 790, '{"capacity_persons": 2}', 'Two-pole trekking-pole tent. Listed weight is 28 oz, which two separate comparison charts agree on.', 'https://www.outdoorline.eu/blogs/gear-talks/six-moon-designs-tent-comparison', 'seed'),
+('Patagonia', 'Granite Crest Rain Jacket', 'Men''s', 'Clothing', 400, '{"waterproof": true}', 'Waterproof hiking shell. Listed weight is 400 g from several sources; a reviewer weighed 395 g in a men''s medium.', 'https://www.evo.com/rain-jackets/patagonia-granite-crest-jacket', 'seed')
+on conflict (normalized_key) do nothing;
