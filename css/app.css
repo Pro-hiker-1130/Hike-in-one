@@ -762,6 +762,7 @@ select:focus-visible, textarea:focus-visible{
 }
 
 .trip-daylight{margin:10px 0 0;padding:0 24px;font-size:13px;color:var(--muted);flex:none;}
+.trip-moon{margin-top:4px;}
 @media (max-width:560px){.trip-daylight{padding:0 12px;}}
 
 /* An elevation profile's first showing sweeps in from left to right. */

@@ -408,3 +408,10 @@ test('yearCompare sets a year against the one before, to the same date for the c
 test('tempRatingC reads a typed temperature rating as °C', () => {
   assert.deepEqual(['-5°C', '-5 C', '−3 °C', '5', '20°F', '32 F', 'comfort 2.5°C', '', 'warm'].map(T.tempRatingC), [-5, -5, -3, 5, -7, 0, 2.5, null, null]);
 });
+
+test('moonPhase: dark at a new moon, full at a full moon, half at first quarter', () => {
+  assert.ok(T.moonPhase(Date.UTC(2024, 3, 8, 18, 21)).lit < 0.02, 'new moon, 8 Apr 2024 (solar eclipse)');
+  assert.ok(T.moonPhase(Date.UTC(2024, 8, 18, 2, 34)).lit > 0.98, 'full moon, 18 Sep 2024');
+  const q = T.moonPhase(Date.UTC(2024, 9, 10, 18, 55));
+  assert.ok(Math.abs(q.lit - 0.5) < 0.08 && q.waxing, 'first quarter, 10 Oct 2024: ' + q.lit);
+});

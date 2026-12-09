@@ -641,10 +641,19 @@
     return m[2] && m[2].toUpperCase() === 'F' ? Math.round((v - 32) * 5 / 9) : v;
   }
 
+  // The moon at a moment: fraction lit (0 new – 1 full) and whether it's
+  // waxing, from the mean synodic month since a known new moon
+  // (6 Jan 2000, 18:14 UTC). Good to a few percent — plenty for planning.
+  function moonPhase(ms){
+    const P = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
+    const age = (((ms - ref) / 86400000) % P + P) % P;
+    return { lit: (1 - Math.cos(2 * Math.PI * age / P)) / 2, waxing: age < P / 2 };
+  }
+
   return {
     MAX_POINTS, MAX_PROFILE_POINTS, ELE_THRESHOLD_M,
     haversine, sampleIndices, elevationStats, cumulativeKm, profileEleAt,
     trackSeries, buildTrack, trim, split, merge, toGpx, gpxFileName, joinTracks, sliceKm,
-    densifyLine, joinSegments, parseBrouter, estimateHikingSec, sunTimes, terrainSummary, splitDays, yearSummary, personalPace, difficulty, DIFFICULTY_LEVELS, kmMarkers, personalBests, highestPoint, gradeBreakdown, pointAtKm, onThisDay, latestStart, waterLitresPerHour, yearCompare, tempRatingC,
+    densifyLine, joinSegments, parseBrouter, estimateHikingSec, sunTimes, terrainSummary, splitDays, yearSummary, personalPace, difficulty, DIFFICULTY_LEVELS, kmMarkers, personalBests, highestPoint, gradeBreakdown, pointAtKm, onThisDay, latestStart, waterLitresPerHour, yearCompare, tempRatingC, moonPhase,
   };
 });

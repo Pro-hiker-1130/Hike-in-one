@@ -887,6 +887,7 @@ function renderTripDaylight(trip, tks){
   const sun = (tripStatus(trip) === 'planned' && date && start)
     ? TrackCore.sunTimes(String(date).slice(0,10), start[0], start[1]) : null;
   el.hidden = !sun;
+  renderTripMoon(sun, date);
   if(!sun) return;
   const when = 'on ' + friendlyDate(date) + ' at the start';
   if(sun.polar){
@@ -911,6 +912,20 @@ function renderTripDaylight(trip, tks){
   el.textContent += ls.fitsDaylight
     ? ' ' + what + ': start by ' + hm(ls.startMs) + ' to finish an hour before sunset.'
     : ' ' + what + ', more than the daylight allows' + (days.length > 1 ? '.' : ' — consider splitting it into days.');
+}
+
+// The moon on the first night (about 3 h after sunset): light to walk by
+// out in the open, or a dark sky for stars.
+function renderTripMoon(sun, date){
+  const el = document.getElementById('tripMoon');
+  el.hidden = !sun;
+  if(!sun) return;
+  const at = sun.sunset ? sun.sunset + 3 * 3600000 : Date.parse(String(date).slice(0, 10) + 'T22:00:00Z');
+  const m = TrackCore.moonPhase(at), pct = Math.round(m.lit * 100);
+  el.textContent = 'Moon on the first night: ' + pct + ' % lit (' + (m.waxing ? 'waxing' : 'waning') + ') — ' + (
+    m.lit >= 0.75 ? 'bright enough to see by on open ground, though it hides fainter stars.'
+    : m.lit >= 0.25 ? 'some moonlight; keep a headlamp handy.'
+    : 'a dark night: good for stars, but rely on your headlamp.');
 }
 
 // ---- Trip photos ----

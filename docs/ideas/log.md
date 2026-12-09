@@ -3,6 +3,26 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-09 — research
+
+Looked at: moonlight for hikers. Moon apps (Moon Tracker, Moon Phase
+Calendar Smart, Luna) show illumination for any date; Clime notes a
+first-quarter moon gives enough light for night hiking and camping
+while a full moon washes out stargazing; Trail Sense lists "can I hike
+at night by moonlight?" as a user need. Budget used: 1 search,
+0 fetches.
+Changed: under a planned trip's sunrise/sunset line, a new line gives
+the moon on the first night (about 3 h after sunset): "Moon on the
+first night: 12 % lit (waxing) — a dark night: good for stars, but rely
+on your headlamp." From 25 % it says "some moonlight; keep a headlamp
+handy", from 75 % "bright enough to see by on open ground, though it
+hides fainter stars". `TrackCore.moonPhase` works it out from the mean
+lunar month (good to a few percent), with a unit test against known new,
+full and first-quarter moons; the trips e2e test checks the line and a
+known full-moon night. Service worker cache `waypoints-v99`. All tests
+pass: 65 unit, 68 e2e.
+For the owner: nothing to decide.
+
 ## 2026-12-08 — polish
 
 Looked at: a planned trip's page while its forecast loads. When the
