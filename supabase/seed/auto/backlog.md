@@ -196,3 +196,6 @@ pin down to "Skipped" with a reason.
 - Patagonia Torrentshell 3L Pullover: no clear weight found.
 - Arc'teryx Beta SL, Beta AR and Gamma MX: single or missing figures.
 - Durston Kakwa: no weight found.
+- Big Agnes Copper Spur Platinum UL3: no reliable weight found.
+- Patagonia Nano-Air Light Hybrid Hoody: sources range from 260 to 335 g across sizes.
+- Arc'teryx Atom Jacket and Smartwool Active Fleece: no weight found.
