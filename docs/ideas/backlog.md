@@ -93,6 +93,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-07 — Thunderstorm and strong-wind line from the trip forecast (research)
 - 2026-12-08 — Forecast-driven planning lines fade in (polish)
 - 2026-12-09 — Moon on a planned trip's first night (research)
+- 2026-12-10 — A small drawn moon on the moon line (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

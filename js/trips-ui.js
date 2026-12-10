@@ -922,10 +922,16 @@ function renderTripMoon(sun, date){
   if(!sun) return;
   const at = sun.sunset ? sun.sunset + 3 * 3600000 : Date.parse(String(date).slice(0, 10) + 'T22:00:00Z');
   const m = TrackCore.moonPhase(at), pct = Math.round(m.lit * 100);
-  el.textContent = 'Moon on the first night: ' + pct + ' % lit (' + (m.waxing ? 'waxing' : 'waning') + ') — ' + (
+  // A small moon drawn to match: the lit side on the right while waxing
+  // (as seen from the northern hemisphere), the shadow sliding across.
+  const icon = document.createElement('span');
+  icon.className = 'moon-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.setProperty('--shade', ((m.waxing ? 1 : -1) * (1 - m.lit) * 12).toFixed(1) + 'px');
+  el.replaceChildren(icon, 'Moon on the first night: ' + pct + ' % lit (' + (m.waxing ? 'waxing' : 'waning') + ') — ' + (
     m.lit >= 0.75 ? 'bright enough to see by on open ground, though it hides fainter stars.'
     : m.lit >= 0.25 ? 'some moonlight; keep a headlamp handy.'
-    : 'a dark night: good for stars, but rely on your headlamp.');
+    : 'a dark night: good for stars, but rely on your headlamp.'));
 }
 
 // ---- Trip photos ----

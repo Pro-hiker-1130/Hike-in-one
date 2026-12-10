@@ -3,6 +3,21 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-10 — polish
+
+Looked at: the new moon line under a planned trip's daylight line,
+rendered for a month of nights (new moon to new moon) at 3× scale. The
+percentage alone takes a moment to picture.
+Changed: the line starts with a small drawn moon: a pale disc with a
+shadow sliding across it, so a thin crescent, half moon or full moon
+reads at a glance, lit on the right while waxing and the left while
+waning (as seen from the northern hemisphere). Pure CSS on one span,
+hidden from screen readers (the text already says it). The trips e2e
+test checks it's there. Service worker cache `waypoints-v100`. All tests
+pass: 65 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: south of the equator the moon looks mirrored; say if
+you'd like the drawing to flip for trips there.
+
 ## 2026-12-09 — research
 
 Looked at: moonlight for hikers. Moon apps (Moon Tracker, Moon Phase
