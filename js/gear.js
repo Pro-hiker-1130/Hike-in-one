@@ -630,6 +630,24 @@ function downloadGearCsv(){
 // Room under the same name and brand (or the same name, when the sheet
 // has no brand).
 const CSV_UNIT_GRAMS = { g: 1, gram: 1, grams: 1, kg: 1000, oz: 28.3495, lb: 453.592, lbs: 453.592 };
+// Pack-list sites let people name categories freely ("Sleep", "Kitchen",
+// "Hydration"…): common names, and words inside a name, map to ours.
+const CSV_CATEGORY_WORDS = [
+  ['Backpack', /\b(pack|packs|backpack|bags?)\b/], ['Shelter', /\b(shelter|tent|tarp|bivy|bivvy|hammock)\b/],
+  ['Sleep system', /\b(sleep|sleeping|bed|quilt)\b/], ['Footwear', /\b(footwear|shoes?|boots?)\b/],
+  ['Clothing', /\b(cloth(es|ing)?|wear|worn|layers?|apparel)\b/], ['Cooking', /\b(kitchen|cook(ing)?|stove)\b/],
+  ['Water', /\b(water|hydration|drink)\b/], ['Navigation', /\b(navigation|nav|maps?)\b/],
+  ['Electronics', /\b(electronics?|tech|gadgets?|power)\b/], ['Safety', /\b(safety|first.?aid|emergency|medical)\b/],
+  ['Hygiene', /\b(hygiene|toiletr(y|ies)|wash|sanitation)\b/], ['Food', /\b(food|snacks?|meals?|consumables?)\b/],
+];
+function csvCategory(text){
+  const t = String(text || '').trim().toLowerCase();
+  if(!t) return null;
+  const exact = GEAR_CATEGORIES.find(k => k.toLowerCase() === t);
+  if(exact) return exact;
+  const hit = CSV_CATEGORY_WORDS.find(([, re]) => re.test(t));
+  return hit ? hit[0] : null;
+}
 function gearFromCsv(text){
   const rows = parseCSV(String(text).replace(/^\ufeff/, '')).filter(r => r.some(c => c.trim()));
   if(rows.length < 2) return { items: [], skipped: 0 };
@@ -653,9 +671,10 @@ function gearFromCsv(text){
     const key = (name + '|' + v(c.brand)).toLowerCase();
     if(!name || known.has(key)){ skipped++; return; }
     known.add(key); known.add((name + '|').toLowerCase());
-    const cat = GEAR_CATEGORIES.find(k => k.toLowerCase() === v(c.category).toLowerCase());
+    const cat = csvCategory(v(c.category));
     const tags = v(c.tags).split(',').map(x => x.trim()).filter(Boolean);
-    if(v(c.category) && !cat) tags.push(v(c.category));
+    // Keep a sheet's own category name as a tag unless it is exactly ours.
+    if(v(c.category) && !GEAR_CATEGORIES.some(k => k.toLowerCase() === v(c.category).toLowerCase())) tags.push(v(c.category));
     const w = parseFloat(v(c.weight).replace(',', '.'));
     const unit = CSV_UNIT_GRAMS[v(c.unit).toLowerCase()] || 1;
     const yes = s => s !== '' && !/^(0|no|false)$/i.test(s);

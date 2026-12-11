@@ -846,18 +846,24 @@ test('gear: Import CSV adds new items from a spreadsheet, skips ones already her
     'Exos 58,Backpack,already in the Gear Room,1,1212,g,,,,',
     'Rain shell,Clothing,,1,7.5,oz,https://example.com/shell,"129.00",Worn,',
     'Dinner,Meals,,3,0.2,kg,,,,1',
+    'Quilt,Sleep,,1,600,g,,,,',
+    'Spork,Kitchen,,1,12,g,,,,',
+    'Mystery thing,Misc,,1,5,g,,,,',
     ',Other,no name,,,,,,,',
   ].join('\n');
   await page.setInputFiles('#gearCsvInput', { name: 'my-list.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   await page.waitForSelector('#globalToast:not([hidden])');
-  assert.match(await text(page, '#globalToast'), /^Added 2 items from my-list\.csv \(2 skipped/);
+  assert.match(await text(page, '#globalToast'), /^Added 5 items from my-list\.csv \(2 skipped/);
   const added = await page.evaluate(()=> gearItems.filter(g => ['Rain shell', 'Dinner'].includes(g.name))
     .map(({ name, category, weightGrams, quantity, packRole, price, productUrl, tags }) => ({ name, category, weightGrams, quantity, packRole, price, productUrl, tags })));
   assert.deepEqual(added, [
     { name: 'Rain shell', category: 'Clothing', weightGrams: 213, quantity: 1, packRole: 'worn', price: 129, productUrl: 'https://example.com/shell', tags: [] },
-    { name: 'Dinner', category: 'Other', weightGrams: 200, quantity: 3, packRole: 'consumable', price: null, productUrl: '', tags: ['Meals'] },
+    { name: 'Dinner', category: 'Food', weightGrams: 200, quantity: 3, packRole: 'consumable', price: null, productUrl: '', tags: ['Meals'] },
   ]);
-  assert.equal(await page.evaluate(()=> gearItems.length), 7);
+  // Free-text categories from other pack-list sites map to ours (their name kept as a tag); unknown ones stay Other.
+  assert.deepEqual(await page.evaluate(()=> ['Quilt', 'Spork', 'Mystery thing'].map(n => { const g = gearItems.find(x => x.name === n); return g.category + '/' + g.tags.join(','); })),
+    ['Sleep system/Sleep', 'Cooking/Kitchen', 'Other/Misc']);
+  assert.equal(await page.evaluate(()=> gearItems.length), 10);
   await page.click('#globalToast .toast-action');
   await page.waitForFunction(()=> gearItems.length === 5);
 

@@ -3,6 +3,26 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-11 — research
+
+Looked at: bringing a gear list over from another pack-list site. The
+CSV import already finds the usual columns (Item Name, qty, weight with
+a unit, worn, consumable…), but those sites let people name categories
+freely ("Sleep", "Kitchen", "Hydration", "Big 3"), and anything not
+spelled exactly like one of ours landed in Other. Two searches for
+LighterPack's exact export header found nothing useful, so I stopped
+there. Budget used: 2 searches, 0 fetches.
+Changed: the import maps common category names, and words inside them,
+to ours: e.g. Sleep/Bed → Sleep system, Kitchen/Cook → Cooking,
+Hydration → Water, Toiletries → Hygiene, First aid/Emergency → Safety,
+Meals/Snacks → Food, Tent/Tarp → Shelter, Shoes/Boots → Footwear,
+Tech/Power → Electronics. The sheet's own category name is still kept as
+a tag; unknown ones stay Other. The CSV import e2e test checks Meals,
+Sleep, Kitchen and an unknown Misc. Service worker cache
+`waypoints-v101`. All tests pass: 65 unit, 68 e2e.
+For the owner: if you use another site's export, an actual file would
+let me check its columns.
+
 ## 2026-12-10 — polish
 
 Looked at: the new moon line under a planned trip's daylight line,
