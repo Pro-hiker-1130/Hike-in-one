@@ -199,3 +199,9 @@ pin down to "Skipped" with a reason.
 - Big Agnes Copper Spur Platinum UL3: no reliable weight found.
 - Patagonia Nano-Air Light Hybrid Hoody: sources range from 260 to 335 g across sizes.
 - Arc'teryx Atom Jacket and Smartwool Active Fleece: no weight found.
+- Hilleberg Anjan 2 and Enan: minimum weight listings differ (1.4 and 1.5 kg for the Anjan 2) and no official figures were retrievable.
+- Exped Orion II/III and Mira III: single or conflicting retailer figures.
+- Rab Cirrus Flex Hoody: no brand weight and retailer figures differ (404 and 446 g).
+- Marmot Minimalist Jacket: figures range from 370 to 425 g.
+- Icebreaker 200 Oasis top: figures differ (213 and 242 g).
+- Zpacks Hexamid Twin and Altaplex Pro: conflicting Zpacks page figures.

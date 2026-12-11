@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Terra Nova', 'Laser Lite 2', null, 'Shelter', 1040, '{"capacity_persons": 2}', 'Ultralight two-person tent. Listed weight is the brand trail weight (body, fly and poles); the total with everything in the bag is 1.24 kg.', 'https://www.terra-nova.co.uk/products/laser-lite-2-tent/', 'seed'),
+('Vango', 'Soul 200', null, 'Shelter', 2170, '{"capacity_persons": 2}', 'Two-person backpacking tent. Listed weight is 2.17 kg from GO Outdoors and Cotswold; other retailers list 2.2 to 2.26 kg.', 'https://www.cotswoldoutdoor.com/p/vango-soul-200-tent-D1312357.html', 'seed'),
+('Vango', 'Banshee Pro 200', null, 'Shelter', 2390, '{"capacity_persons": 2}', 'Two-person backpacking tent, now often out of stock. Listed weight is 2.39 kg from most retailers; GO Outdoors lists a 2.16 kg trail weight.', 'https://www.gooutdoors.co.uk/15980270/vango-banshee-pro-200-backpacking-tent-15980270', 'seed'),
+('Robens', 'Boulder 2', null, 'Shelter', 2400, '{"capacity_persons": 2}', 'Two-person backpacking tent, possibly discontinued. Listed weight is 2.4 kg from two sources.', 'https://ukcampsite.co.uk/tents/p/Robens-Boulder-2/4368', 'seed')
+on conflict (normalized_key) do nothing;
