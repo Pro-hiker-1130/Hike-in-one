@@ -864,6 +864,10 @@ test('gear: Import CSV adds new items from a spreadsheet, skips ones already her
   assert.deepEqual(await page.evaluate(()=> ['Quilt', 'Spork', 'Mystery thing'].map(n => { const g = gearItems.find(x => x.name === n); return g.category + '/' + g.tags.join(','); })),
     ['Sleep system/Sleep', 'Cooking/Kitchen', 'Other/Misc']);
   assert.equal(await page.evaluate(()=> gearItems.length), 10);
+  // Where they went: those categories are marked "+N new" for a moment.
+  assert.deepEqual((await page.$$eval('#gearPackList .pack-cat.just-added', els => els.map(e =>
+    e.querySelector('.pack-cat-name').textContent.replace(/\s*·.*$/, '') + ' ' + e.querySelector('.pack-cat-new').textContent))).sort(),
+    ['Clothing +1 new', 'Cooking +1 new', 'Food +1 new', 'Other +1 new', 'Sleep system +1 new']);
   await page.click('#globalToast .toast-action');
   await page.waitForFunction(()=> gearItems.length === 5);
 

@@ -1186,6 +1186,12 @@ body{font-size:15px;}
   font:inherit;color:inherit;text-align:left;cursor:pointer;
 }
 .pack-cat-head:hover{background:var(--sage-soft);}
+/* Just imported into this category: a "+N new" tag and a soft highlight that fades. */
+.pack-cat-new{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:600;
+  background:var(--sage-soft);color:var(--fern);vertical-align:1px;}
+@keyframes pack-added{from{background:rgba(88,129,87,0.18);}to{background:transparent;}}
+.pack-cat.just-added > .pack-cat-head{animation:pack-added 1.8s ease-out;}
+@media (prefers-reduced-motion: reduce){.pack-cat.just-added > .pack-cat-head{animation:none;}}
 .pack-cat-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;}
 .pack-cat-name{font-weight:600;font-size:15px;display:flex;align-items:center;}
 .pack-cat-count{color:var(--muted);font-weight:400;margin-left:4px;}

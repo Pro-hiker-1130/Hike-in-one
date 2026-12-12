@@ -368,6 +368,7 @@ function setGearView(view){
 // not when a category is just opened or closed.
 let packListQuiet = false;
 let packJustOpened = null;   // the category just opened: its items slide in
+let packJustAdded = null;    // category -> how many items an import just put there: briefly highlighted
 function renderGearPackList(){
   const el = document.getElementById('gearPackList');
   el.innerHTML = '';
@@ -375,6 +376,8 @@ function renderGearPackList(){
   packListQuiet = false;
   const justOpened = packJustOpened;
   packJustOpened = null;
+  const justAdded = packJustAdded;
+  packJustAdded = null;
   const owned = gearItems.filter(g=>OWNED_STATUSES.includes(g.status));
   const itemWeight = g => (g.weightGrams||0)*(g.quantity||1);
   const cats = GEAR_CATEGORIES.map(cat=>{
@@ -390,7 +393,8 @@ function renderGearPackList(){
   cats.forEach((c, i)=>{
     const open = openPackCategories.has(c.cat);
     const row = document.createElement('div');
-    row.className = 'pack-cat' + (open ? ' is-open' : '');
+    const added = justAdded && justAdded.get(c.cat);
+    row.className = 'pack-cat' + (open ? ' is-open' : '') + (added ? ' just-added' : '');
     const head = document.createElement('button');
     head.type = 'button';
     head.className = 'pack-cat-head';
@@ -398,7 +402,7 @@ function renderGearPackList(){
     head.innerHTML =
       '<span class="pack-cat-line">'+
         '<span class="pack-cat-name"><span class="track-color-dot" style="background:'+(GEAR_CATEGORY_COLORS[c.cat]||GEAR_CATEGORY_COLORS.Other)+'"></span>'+escapeHtml(c.cat)+
-          ' <span class="pack-cat-count">· '+c.count+'</span></span>'+
+          ' <span class="pack-cat-count">· '+c.count+'</span>'+(added ? ' <span class="pack-cat-new">+'+added+' new</span>' : '')+'</span>'+
         '<span class="pack-cat-weight">'+(c.weight ? escapeHtml(formatWeight(c.weight)) : '—')+'</span>'+
       '</span>'+
       '<span class="pack-bar"><span style="width:'+(c.weight / max * 100).toFixed(1)+'%;--i:'+Math.min(i, 8)+'"></span></span>';
@@ -702,6 +706,9 @@ async function importGearCsv(file){
   }
   gearItems.push(...items);
   await saveGear();
+  // Show where they went: categories that gained owned items light up briefly.
+  packJustAdded = new Map();
+  items.filter(g => OWNED_STATUSES.includes(g.status)).forEach(g => packJustAdded.set(g.category, (packJustAdded.get(g.category) || 0) + 1));
   refreshGear();
   const ids = new Set(items.map(g => g.id));
   showGlobalToast('Added ' + items.length + ' item' + (items.length !== 1 ? 's' : '') + ' from ' + file.name +

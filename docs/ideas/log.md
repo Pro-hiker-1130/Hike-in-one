@@ -3,6 +3,20 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-12 — polish
+
+Looked at: the Gear Room right after importing a gear list from a CSV
+on a 390 px phone. The weight-by-category list re-rendered silently, so
+you couldn't see where the new items went, which matters now that
+other sites' categories are mapped onto ours.
+Changed: after an import, each category that gained owned items gets a
+"+N new" tag next to its count and a soft green highlight that fades
+over about 2 s (no fade with reduced motion; the tag stays until the
+list redraws). The CSV import e2e test checks which categories are
+marked. Service worker cache `waypoints-v102`. All tests pass: 65 unit,
+68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-11 — research
 
 Looked at: bringing a gear list over from another pack-list site. The

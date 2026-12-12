@@ -95,6 +95,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-09 — Moon on a planned trip's first night (research)
 - 2026-12-10 — A small drawn moon on the moon line (polish)
 - 2026-12-11 — CSV import maps other sites' free-text categories to ours (research)
+- 2026-12-12 — After a CSV import, the categories that gained items are marked (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)
