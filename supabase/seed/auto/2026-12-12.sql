@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Patagonia', 'Torrentshell 3L Jacket', 'Women''s', 'Clothing', 354, '{"waterproof": true}', 'Three-layer waterproof rain jacket, women''s cut. Listed weight is about 354 g from several retailers.', 'https://www.cotswoldoutdoor.com/p/patagonia-womens-torrentshell-3l-jacket-B11AE90344.html', 'seed'),
+('Montane', 'Minimus Stretch Ultra Jacket', 'Men''s', 'Clothing', 200, '{"waterproof": true}', 'Ultralight stretch waterproof shell. Listed weight is the manufacturer figure of 200 g; a medium is listed at 192 g.', 'https://montane.com/mens-c1/minimus-stretch-ultra-jacket-p682', 'seed'),
+('Outdoor Research', 'Echo Long Sleeve Tee', 'Men''s', 'Clothing', 130, '{"waterproof": false}', 'Lightweight sun-protective long-sleeve tee. Listed weight is the manufacturer figure of about 130 g.', 'https://outdoorresearch.com/us/mens-echo-long-sleeve-tee-287627', 'seed')
+on conflict (normalized_key) do nothing;

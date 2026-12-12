@@ -205,3 +205,7 @@ pin down to "Skipped" with a reason.
 - Marmot Minimalist Jacket: figures range from 370 to 425 g.
 - Icebreaker 200 Oasis top: figures differ (213 and 242 g).
 - Zpacks Hexamid Twin and Altaplex Pro: conflicting Zpacks page figures.
+- Black Diamond First Light Hybrid Hoody: 361 g current vs about 513-525 g on older versions.
+- Zpacks Plex Solo: 332 g on brand page vs 395 g from reviews and 411 g on an older page.
+- Columbia Silver Ridge Utility pants: no weight found for the men's version.
+- prAna Stretch Zion pants and Montane Via Dyno: no weight found.
