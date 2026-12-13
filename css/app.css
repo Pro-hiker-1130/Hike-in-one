@@ -266,6 +266,10 @@ select:focus-visible, textarea:focus-visible{
 .ghost-btn:hover{border-color:var(--brass);}
 
 .gear-stats-row{display:flex;flex-wrap:wrap;gap:12px;padding:18px 24px 0;flex:none;}
+.gear-wear-notice{margin:12px 24px 0;max-width:820px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.45;flex:none;
+  background:#FBF1E0;color:#7A4B0E;border:1px solid rgba(208,138,30,0.35);}
+.gear-wear-notice[hidden]{display:none;}
+@media (max-width:760px){ .gear-wear-notice{margin-left:12px;margin-right:12px;} }
 .gear-stats-row .stat-card{flex:none;min-width:130px;padding:12px 16px;}
 @media (max-width:560px){
   .gear-stats-row{padding:14px 12px 0;gap:8px;}

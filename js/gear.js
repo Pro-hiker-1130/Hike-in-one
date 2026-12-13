@@ -294,6 +294,17 @@ function renderGearStats(){
   const valueEl = document.getElementById('gearStatValue');
   valueEl.textContent = value ? formatMoney(value, currencyLabel) : '—';
   valueEl.title = value ? priced.length + ' of ' + owned.length + ' owned items have a price' : 'Add prices to your gear (More details in the gear form) to see its value';
+  // Like a shoe-mileage reminder: active gear at (or past) the lifespan you set.
+  const worn = gearItems.filter(g => g.status === 'active').map(g => ({ g, w: gearWear(g) })).filter(x => x.w && x.w.level === 'worn')
+    .sort((a, b) => b.w.ratio - a.w.ratio);
+  const notice = document.getElementById('gearWearNotice');
+  notice.hidden = !worn.length;
+  if(worn.length){
+    const km = v => v.toFixed(v < 100 ? 1 : 0).replace(/\.0$/, '');
+    notice.textContent = (worn.length === 1 ? '1 item has' : worn.length + ' items have') + ' reached the lifespan you set: ' +
+      worn.slice(0, 3).map(({ g, w }) => g.name + ' (' + km(w.km) + ' of ' + km(g.lifespanKm) + ' km)').join(', ') +
+      (worn.length > 3 ? ' and ' + (worn.length - 3) + ' more' : '') + '. Time to check or replace ' + (worn.length === 1 ? 'it' : 'them') + '.';
+  }
 }
 
 function renderGearGrid(){

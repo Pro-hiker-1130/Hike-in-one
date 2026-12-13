@@ -3,6 +3,23 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-13 — research
+
+Looked at: gear wear reminders. Strava lets you set a distance on each
+pair of shoes and emails you when you reach or pass it (until you
+retire them); Garmin Connect has a similar maximum-distance alert. This
+app already tracks wear against the lifespan you set, but only on each
+gear card and on planned trips. Budget used: 1 search, 0 fetches.
+Changed: the Gear Room shows a notice under its totals when active gear
+has reached its lifespan: "2 items have reached the lifespan you set:
+Poles (640 of 50 km), Trail shoes (640 of 600 km). Time to check or
+replace them." (most worn first, three named, then "and N more").
+Retiring an item clears it. Items only near their lifespan aren't
+listed here (the cards and trips already say "Replace soon"). The wear
+e2e test checks the notice and that retiring clears it. Service worker
+cache `waypoints-v103`. All tests pass: 65 unit, 68 e2e.
+For the owner: nothing to decide.
+
 ## 2026-12-12 — polish
 
 Looked at: the Gear Room right after importing a gear list from a CSV
