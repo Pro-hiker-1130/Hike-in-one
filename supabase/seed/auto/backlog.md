@@ -209,3 +209,11 @@ pin down to "Skipped" with a reason.
 - Zpacks Plex Solo: 332 g on brand page vs 395 g from reviews and 411 g on an older page.
 - Columbia Silver Ridge Utility pants: no weight found for the men's version.
 - prAna Stretch Zion pants and Montane Via Dyno: no weight found.
+- Big Agnes Copper Spur HV UL2, Sea to Summit Alto TR2 and Telos TR2: already in the catalog.
+- Rab Kinetic 2.0 and Downpour Trail Light: no weight found.
+- Arc'teryx Gamma Hoody, Gamma Lightweight Hoody and Proton Hoody: REI-only figures with several versions and no size given.
+- Berghaus Deluge Pro 3.0 and Paclite 2.0: no weight found.
+- Naturehike Cloud Up 2: weights range from 1.1 to 2.1 kg depending on version and footprint.
+- Vaude Ultralight Hogan 2P and Taurus UL 2P: minimum and total weights conflict between retailers.
+- Forclaz MT900 1P and tarp versions: single source or version-ambiguous.
+- Montane Protium XT and CP hoodies: single retailer figure.
