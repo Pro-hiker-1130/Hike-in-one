@@ -217,3 +217,10 @@ pin down to "Skipped" with a reason.
 - Vaude Ultralight Hogan 2P and Taurus UL 2P: minimum and total weights conflict between retailers.
 - Forclaz MT900 1P and tarp versions: single source or version-ambiguous.
 - Montane Protium XT and CP hoodies: single retailer figure.
+- Hyperlite Echo II: modular system with no brand total weight.
+- Helsport Fjellheimen, Lofoten and Varanger: no brand weight, retailer figures conflict.
+- Houdini Pace Light, Mono Air and Power Houdi: no weight found.
+- Patagonia Houdini Stash Half-Zip: single-source figure.
+- Haglöfs L.I.M GTX II, Rugged GTX and Down II; Salewa Puez 2.5L and Paclite: single retailer figure or no weight found.
+- Kelty Salida 2 and REI Co-op Half Dome SL 2+: no weight found.
+- Smartwool Classic All-Season base layer: no weight found.
