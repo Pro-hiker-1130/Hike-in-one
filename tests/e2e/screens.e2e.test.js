@@ -760,6 +760,12 @@ test('trips: a planned trip warns about packed gear at or past the lifespan you 
   // The Gear Room lists what has reached its lifespan, like a shoe-mileage reminder (the shoes are only near theirs).
   await page.click('.nav-tab[data-page="gear"]');
   assert.equal(await text(page, '#gearWearNotice'), '1 item has reached the lifespan you set: Poles (90 of 50 km). Time to check or replace it.');
+  // The name opens the item, to retire it or set a new lifespan.
+  await page.click('#gearWearNotice .gear-wear-link');
+  await page.waitForSelector('#gearModalOverlay', { state: 'visible' });
+  assert.equal(await page.inputValue('#gearName'), 'Poles');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#gearModalOverlay', { state: 'hidden' });
   await page.evaluate(()=>{ gearItems.find(g => g.id === 'poles').status = 'retired'; refreshGear(); });
   assert.ok(await page.isHidden('#gearWearNotice'), 'retired gear is no longer a reminder');
   assert.deepEqual(errors, []);

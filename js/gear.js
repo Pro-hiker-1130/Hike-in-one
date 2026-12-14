@@ -301,9 +301,18 @@ function renderGearStats(){
   notice.hidden = !worn.length;
   if(worn.length){
     const km = v => v.toFixed(v < 100 ? 1 : 0).replace(/\.0$/, '');
-    notice.textContent = (worn.length === 1 ? '1 item has' : worn.length + ' items have') + ' reached the lifespan you set: ' +
-      worn.slice(0, 3).map(({ g, w }) => g.name + ' (' + km(w.km) + ' of ' + km(g.lifespanKm) + ' km)').join(', ') +
-      (worn.length > 3 ? ' and ' + (worn.length - 3) + ' more' : '') + '. Time to check or replace ' + (worn.length === 1 ? 'it' : 'them') + '.';
+    // Each name opens that item, to retire it or set a new lifespan.
+    const parts = [(worn.length === 1 ? '1 item has' : worn.length + ' items have') + ' reached the lifespan you set: '];
+    worn.slice(0, 3).forEach(({ g, w }, i)=>{
+      if(i) parts.push(', ');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'link-btn gear-wear-link'; b.textContent = g.name;
+      b.setAttribute('aria-label', 'Open ' + g.name);
+      b.addEventListener('click', ()=> openGearModal(g.id));
+      parts.push(b, ' (' + km(w.km) + ' of ' + km(g.lifespanKm) + ' km)');
+    });
+    parts.push((worn.length > 3 ? ' and ' + (worn.length - 3) + ' more' : '') + '. Time to check or replace ' + (worn.length === 1 ? 'it' : 'them') + '.');
+    notice.replaceChildren(...parts);
   }
 }
 

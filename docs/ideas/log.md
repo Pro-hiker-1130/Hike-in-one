@@ -3,6 +3,19 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-14 — polish
+
+Looked at: the Gear Room's new reminder for gear past its lifespan on
+a 390 px phone. It named the items but left you to find each one in
+the list to act on it.
+Changed: each named item is now an underlined button in the notice
+that opens that item's edit dialog, where you can retire it or set a
+new lifespan; the notice text is unchanged. The wear e2e test clicks
+the name and checks the right item opens. Service worker cache
+`waypoints-v104`. All tests pass: 65 unit, 68 e2e. Budget used:
+0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-13 — research
 
 Looked at: gear wear reminders. Strava lets you set a distance on each
