@@ -98,6 +98,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-12 — After a CSV import, the categories that gained items are marked (polish)
 - 2026-12-13 — Gear Room reminder for gear past its lifespan (research)
 - 2026-12-14 — Worn-gear reminder names open the item (polish)
+- 2026-12-15 — Trip pack weight leaves out worn items; skin-out on hover (research)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

@@ -274,6 +274,9 @@ test('trips: packing mode ticks gear off with big rows and keeps the ticks', { s
   // Shelter 1219 g + pack 1212 g are base; the quilt is set to worn here.
   await page.evaluate(()=>{ gearItems.find(g => g.id === 'g2').packRole = 'worn'; renderTripDetail(); });
   assert.equal(await text(page, '#tripPackSplit'), 'Base 2.4 kgWorn 640 gConsumable —');
+  // The pack weight card counts what's in the pack, not the worn quilt; with it, skin-out, on hover.
+  assert.equal(await text(page, '#tripStatWeight'), '2.4 kg');
+  assert.equal(await page.$eval('#tripStatWeight', el => el.parentElement.title), 'In the pack: base + consumables. With what you wear (skin-out): 3.1 kg.');
   // The Ten Essentials: only shelter is packed so far.
   assert.equal(await text(page, '#tripEssentials'), 'Essentials: nothing packed yet for navigation, a headlamp, sun protection, first aid, ' +
     'a knife or repair kit, fire, extra food, extra water and extra clothes — part of the Ten Essentials for any trip.');

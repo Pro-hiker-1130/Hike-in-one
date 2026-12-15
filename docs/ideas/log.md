@@ -3,6 +3,24 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-15 — research
+
+Looked at: how hikers define pack weights. Base weight is the loaded
+pack minus consumables (food, water, fuel), worn items are kept out of
+it, and "skin-out" weight is everything including what you wear (REI,
+Section Hiker, Backpacking Light). "Pack weight" is used both ways, but
+commonly means base plus consumables. A trip's "Pack weight" card added
+up everything, worn boots and jacket included. Budget used: 1 search,
+0 fetches.
+Changed: the trip's "Pack weight" card now shows what's in the pack
+(base + consumables, worn items left out), matching the Base / Worn /
+Consumable line below it. Hovering it says so, and when anything is
+worn it also gives the skin-out total. The packing e2e test checks the
+card and its hover text. Service worker cache `waypoints-v105`. All
+tests pass: 65 unit, 68 e2e.
+For the owner: the next-trip countdown card on the Trips list still
+shows the total of all packed gear; say if that should match.
+
 ## 2026-12-14 — polish
 
 Looked at: the Gear Room's new reminder for gear past its lifespan on

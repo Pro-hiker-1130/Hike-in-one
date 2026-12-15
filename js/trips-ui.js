@@ -182,7 +182,13 @@ function renderTripDetail(){
   document.getElementById('tripStatTime').textContent = outMin >= 60
     ? Math.floor(outMin / 60) + ' h ' + String(outMin % 60).padStart(2, '0') : outMin + ' min';
   document.getElementById('tripStatGearCount').textContent = gearList.length;
-  document.getElementById('tripStatWeight').textContent = weight ? formatWeight(weight) : '0 g';
+  // Pack weight: what's in the pack (base + consumables), not what you wear;
+  // with the worn items it's the "skin-out" weight, shown on hover.
+  const split = tripWeightSplit(trip), inPack = split.base + split.consumable;
+  document.getElementById('tripStatWeight').textContent = inPack ? formatWeight(inPack) : '0 g';
+  document.getElementById('tripStatWeight').parentElement.title = split.worn
+    ? 'In the pack: base + consumables. With what you wear (skin-out): ' + formatWeight(weight) + '.'
+    : 'In the pack: base + consumables.';
 
   renderTripDaylight(trip, tks);
   renderTripDays(trip, tks);
