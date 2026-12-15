@@ -224,3 +224,9 @@ pin down to "Skipped" with a reason.
 - Haglöfs L.I.M GTX II, Rugged GTX and Down II; Salewa Puez 2.5L and Paclite: single retailer figure or no weight found.
 - Kelty Salida 2 and REI Co-op Half Dome SL 2+: no weight found.
 - Smartwool Classic All-Season base layer: no weight found.
+- Alpkit Soloist and Ordos 2: already in the catalog. Alpkit Kangri (4.3 kg expedition tent) and Zephyros: out of scope or no weight found.
+- Terra Nova Voyager Ultra 2: 950 g only from an old-season brochure; Competition 2 and Quasar: no weight found.
+- Mountain Equipment Firefly Vest and Frostline Jacket: no weight found.
+- Paramo Torres, Velez Adventure and Alta III: no weight found.
+- Sierra Designs Flash 2 and Flashlight 2: discontinued or conflicting trail weights.
+- Fjallraven Abisko Midsummer Trousers: zip-off and regular versions at 300 to 330 g by size, ambiguous. Abisko Trail Tights: no weight found.

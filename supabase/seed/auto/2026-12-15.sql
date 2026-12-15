@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Alpkit', 'Ordos 3', null, 'Shelter', 1700, '{"capacity_persons": 3}', 'Three-person ultralight backpacking tent. Listed weight is 1.7 kg from Alpkit.', 'https://alpkit.com/collections/tents', 'seed'),
+('Mountain Equipment', 'Zeno Jacket', 'Men''s', 'Clothing', 320, '{"waterproof": true}', 'Lightweight waterproof shell. Listed weight is 320 g from Mountain Equipment; retailers list 310 to 355 g depending on size and year.', 'https://www.mountain-equipment.co.uk/zeno-jacket', 'seed'),
+('Mountain Equipment', 'Frostline Vest', 'Men''s', 'Clothing', 240, '{"waterproof": false, "insulation": "synthetic"}', 'Insulated vest. Listed weight is 240 g from Mountain Equipment and Cotswold Outdoor.', 'https://mountain-equipment.co.uk/products/frostline-mens-vest', 'seed'),
+('Sierra Designs', 'Meteor Lite 2', 'Minimum weight', 'Shelter', 1640, '{"capacity_persons": 2}', 'Two-person freestanding three-season tent. Listed minimum weight is 3 lb 10 oz (1.64 kg) from Sierra Designs; REI lists about 1.73 kg.', 'https://sierradesigns.com/meteor-lite-2', 'seed')
+on conflict (normalized_key) do nothing;
