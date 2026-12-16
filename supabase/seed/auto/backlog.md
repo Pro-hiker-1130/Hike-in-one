@@ -230,3 +230,9 @@ pin down to "Skipped" with a reason.
 - Paramo Torres, Velez Adventure and Alta III: no weight found.
 - Sierra Designs Flash 2 and Flashlight 2: discontinued or conflicting trail weights.
 - Fjallraven Abisko Midsummer Trousers: zip-off and regular versions at 300 to 330 g by size, ambiguous. Abisko Trail Tights: no weight found.
+- Patagonia Capilene Midweight Crew: already in the catalog.
+- Jack Wolfskin Prelight 2.5L: 185 to 254 g across sources. Prelight Vent, Jasper 2L, Pack and Go: no weight found.
+- Berghaus MTN Guide Hyper LT and Mtn Seeker: no weight found.
+- Wild Country Helm Compact 2 (1730 g vs 2240 g) and Zephyros Compact 2 (1.1 to 1.72 kg): conflicting minimum weights.
+- Eureka Spitfire 2, Midori 2 and Mountain Pass 2: brand discontinued; trail and packaged weights unclear.
+- Mountain Hardwear Kor AirShell Hybrid and Stretch Ozonic Insulated: single-source or not searched in depth.
