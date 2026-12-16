@@ -276,6 +276,7 @@ test('trips: packing mode ticks gear off with big rows and keeps the ticks', { s
   assert.equal(await text(page, '#tripPackSplit'), 'Base 2.4 kgWorn 640 gConsumable —');
   // The pack weight card counts what's in the pack, not the worn quilt; with it, skin-out, on hover.
   assert.equal(await text(page, '#tripStatWeight'), '2.4 kg');
+  assert.equal(await text(page, '#tripStatSkinOut'), '3.1 kg with worn', 'also on the card, for phones');
   assert.equal(await page.$eval('#tripStatWeight', el => el.parentElement.title), 'In the pack: base + consumables. With what you wear (skin-out): 3.1 kg.');
   // The Ten Essentials: only shelter is packed so far.
   assert.equal(await text(page, '#tripEssentials'), 'Essentials: nothing packed yet for navigation, a headlamp, sun protection, first aid, ' +

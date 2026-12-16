@@ -186,6 +186,10 @@ function renderTripDetail(){
   // with the worn items it's the "skin-out" weight, shown on hover.
   const split = tripWeightSplit(trip), inPack = split.base + split.consumable;
   document.getElementById('tripStatWeight').textContent = inPack ? formatWeight(inPack) : '0 g';
+  // On phones there's no hover: say the skin-out weight on the card itself.
+  const skin = document.getElementById('tripStatSkinOut');
+  skin.hidden = !split.worn;
+  skin.textContent = split.worn ? formatWeight(weight) + ' with worn' : '';
   document.getElementById('tripStatWeight').parentElement.title = split.worn
     ? 'In the pack: base + consumables. With what you wear (skin-out): ' + formatWeight(weight) + '.'
     : 'In the pack: base + consumables.';

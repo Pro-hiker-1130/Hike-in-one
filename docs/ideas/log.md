@@ -3,6 +3,18 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-16 — polish
+
+Looked at: yesterday's pack-weight change on a 390 px phone. The
+skin-out total (with worn items) was only in a hover tooltip, and
+phones don't hover, so it was invisible there.
+Changed: when anything packed is worn, the Pack weight card adds a
+small grey line under its label, e.g. "3.6 kg with worn"; the tooltip
+stays for desktop. The packing e2e test checks the line. Service worker
+cache `waypoints-v106`. All tests pass: 65 unit, 68 e2e. Budget used:
+0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-15 — research
 
 Looked at: how hikers define pack weights. Base weight is the loaded
