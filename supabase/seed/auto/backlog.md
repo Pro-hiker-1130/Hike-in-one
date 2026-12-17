@@ -236,3 +236,9 @@ pin down to "Skipped" with a reason.
 - Wild Country Helm Compact 2 (1730 g vs 2240 g) and Zephyros Compact 2 (1.1 to 1.72 kg): conflicting minimum weights.
 - Eureka Spitfire 2, Midori 2 and Mountain Pass 2: brand discontinued; trail and packaged weights unclear.
 - Mountain Hardwear Kor AirShell Hybrid and Stretch Ozonic Insulated: single-source or not searched in depth.
+- Patagonia Storm Racer: 175 g measured vs 200-204 g listed. Tres 3-in-1: no weight found.
+- Arc'teryx Beta Jacket (single REI figure), Norvan Shell (190 vs 215 g versions), Incendo Airshell Hoody (discontinued).
+- Nemo Atom OSMO 2P: no weight found.
+- Outdoor Research Ferrosi Summit Hooded (525 g stated vs 485 g measured), Aspire 3L, Interstellar: not confirmed.
+- Zpacks Triplex Classic: no official listing found.
+- Smartwool Active Ultralite Short Sleeve Tee: single retailer figure. Merino 150 Baselayer: only fabric weight found.
