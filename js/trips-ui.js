@@ -276,6 +276,8 @@ function tripPlanText(trip){
       ', ' + d.upM + ' m up, about ' + formatDuration(walkingSec(d.distanceKm, d.upM))));
   }
   if(trip.notes) lines.push('Notes: ' + trip.notes);
+  const sos = tripEmergencyNumbers(trip);
+  if(sos.length) lines.push('Emergency number there: ' + emergencyText(sos));
   lines.push('', 'Who is going (names, phone numbers):', 'Back by (day and time):', 'If you haven\'t heard from us by then, wait until … and then call …');
   return lines.join('\n');
 }
@@ -698,6 +700,9 @@ function renderTripGear(trip){
   renderTripSleepCheck(trip);
   renderTripAltitude(trip);
   renderTripWeatherCheck(trip);
+  const sosEl = document.getElementById('tripEmergency'), sos = tripEmergencyNumbers(trip);
+  sosEl.hidden = tripStatus(trip) !== 'planned' || !sos.length;
+  if(!sosEl.hidden) planLine(sosEl, 'Emergency: ' + emergencyText(sos) + ' — save it before you lose signal.');
   const ess = document.getElementById('tripEssentials');
   ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
   if(!ess.hidden){

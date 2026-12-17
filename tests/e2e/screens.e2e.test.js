@@ -697,6 +697,18 @@ test('trips: "Trip plan" copies a plan to leave with someone — route, days, wa
   assert.match(plan[5], /^Day 2: km 15\.0–32\.0, 0 m up, about /);
   assert.equal(plan[6], 'Notes: Huts booked');
   assert.deepEqual(plan.slice(7), ['', 'Who is going (names, phone numbers):', 'Back by (day and time):', 'If you haven\'t heard from us by then, wait until … and then call …']);
+  // With the route's countries known, the emergency number there (only numbers with a clear source).
+  assert.ok(await page.isHidden('#tripEmergency'), 'unknown countries: no number');
+  const sos = await page.evaluate(()=>{
+    const t = tracks.find(x => x.id === 't_plan2'), tr = trips.find(x => x.id === 'trip_plan2');
+    t.countries = ['Switzerland', 'Italy']; renderTripDetail();
+    const out = [document.getElementById('tripEmergency').textContent, tripPlanText(tr).split('\n').find(l => l.startsWith('Emergency'))];
+    t.countries = ['United States of America', 'Canada', 'Narnia']; out.push(emergencyText(tripEmergencyNumbers(tr)));
+    delete t.countries; renderTripDetail();
+    return out;
+  });
+  assert.deepEqual(sos, ['Emergency: 112 (Switzerland and Italy) — save it before you lose signal.',
+    'Emergency number there: 112 (Switzerland and Italy)', '911 (USA and Canada)']);
   assert.deepEqual(errors, []);
 });
 

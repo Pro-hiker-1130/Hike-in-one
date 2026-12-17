@@ -3,6 +3,25 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-17 — research
+
+Looked at: emergency numbers for the places a trip goes. EENA and the
+European Commission list 112 across all EU countries plus Switzerland,
+Norway, Iceland, the UK, Türkiye and much of the Balkans; 112 calls on
+mobiles are forwarded to 911 in North America, 999 in the UK and Hong
+Kong, and 000 in Australia. Budget used: 2 searches, 0 fetches.
+Changed: the app already works out which countries a track passes
+through (offline). A planned trip whose route has known countries now
+shows "Emergency: 112 (Switzerland and Italy) — save it before you
+lose signal." in its planning card, and the "Trip plan" text adds
+"Emergency number there: …". Only the numbers above, which have a clear
+source, are used; for other countries nothing is shown rather than a
+guess. The Trip plan e2e test checks both lines, the 911 grouping for
+the USA and Canada, and an unknown country. Service worker cache
+`waypoints-v107`. All tests pass: 65 unit, 68 e2e.
+For the owner: say if you'd like more countries added (each needs a
+checked source), or local mountain-rescue numbers where they exist.
+
 ## 2026-12-16 — polish
 
 Looked at: yesterday's pack-weight change on a 390 px phone. The

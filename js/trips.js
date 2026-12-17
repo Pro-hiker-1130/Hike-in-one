@@ -194,6 +194,27 @@ function tripMissingEssentials(trip){
   return TEN_ESSENTIALS.filter(([, cats, re]) =>
     !items.some(g => cats.includes(g.category) || (re && re.test(g.name + ' ' + (g.model || ''))))).map(([label]) => label);
 }
+// Emergency numbers where a trip goes, only those with a clear source:
+// 112 across the EU and much of Europe (EENA, European Commission), 911 in
+// North America, 999 in the UK and Hong Kong, 000 in Australia. Elsewhere
+// none is shown rather than a guess. Names as in countries-50m.geo.json.
+const EMERGENCY_NUMBERS = Object.assign(
+  Object.fromEntries(['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czechia','Denmark','Estonia','Finland','France','Germany',
+    'Greece','Hungary','Ireland','Italy','Latvia','Lithuania','Luxembourg','Malta','Netherlands','Poland','Portugal','Romania',
+    'Slovakia','Slovenia','Spain','Sweden','Albania','Bosnia and Herz.','Georgia','Iceland','Kosovo','Liechtenstein','Moldova',
+    'Montenegro','Macedonia','Norway','Serbia','Switzerland','Turkey'].map(c => [c, '112'])),
+  { 'United Kingdom': '999 or 112', 'Hong Kong': '999', 'United States of America': '911', 'Canada': '911', 'Australia': '000' });
+function tripEmergencyNumbers(trip){
+  const tks = tripTracks(trip), planned = tks.filter(t => t.planned);
+  const countries = [...new Set((planned.length ? planned : tks).flatMap(t => t.countries || []))];
+  const byNumber = new Map();
+  countries.forEach(c => { const n = EMERGENCY_NUMBERS[c]; if(n) byNumber.set(n, (byNumber.get(n) || []).concat(c)); });
+  return [...byNumber].map(([number, cs]) => ({ number, countries: cs }));
+}
+function emergencyText(list){
+  const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length-1];
+  return list.map(e => e.number + ' (' + and(e.countries.map(c => c === 'United States of America' ? 'USA' : c === 'Bosnia and Herz.' ? 'Bosnia and Herzegovina' : c === 'Macedonia' ? 'North Macedonia' : c)) + ')').join(', ');
+}
 // Food to carry, by the usual rule of about 700–900 g of food a day, set
 // against the food the trip already has (the Food category).
 const FOOD_G_PER_DAY = [700, 900];
