@@ -702,13 +702,14 @@ test('trips: "Trip plan" copies a plan to leave with someone — route, days, wa
   const sos = await page.evaluate(()=>{
     const t = tracks.find(x => x.id === 't_plan2'), tr = trips.find(x => x.id === 'trip_plan2');
     t.countries = ['Switzerland', 'Italy']; renderTripDetail();
-    const out = [document.getElementById('tripEmergency').textContent, tripPlanText(tr).split('\n').find(l => l.startsWith('Emergency'))];
+    const out = [document.getElementById('tripEmergency').textContent, tripPlanText(tr).split('\n').find(l => l.startsWith('Emergency')),
+      [...document.querySelectorAll('#tripEmergency a.tel-link')].map(a => a.getAttribute('href')).join(' ')];
     t.countries = ['United States of America', 'Canada', 'Narnia']; out.push(emergencyText(tripEmergencyNumbers(tr)));
     delete t.countries; renderTripDetail();
     return out;
   });
   assert.deepEqual(sos, ['Emergency: 112 (Switzerland and Italy) — save it before you lose signal.',
-    'Emergency number there: 112 (Switzerland and Italy)', '911 (USA and Canada)']);
+    'Emergency number there: 112 (Switzerland and Italy)', 'tel:112', '911 (USA and Canada)']);
   assert.deepEqual(errors, []);
 });
 

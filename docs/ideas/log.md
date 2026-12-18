@@ -3,6 +3,19 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-18 — polish
+
+Looked at: yesterday's "Emergency:" line in a planned trip's planning
+card, as it would be used on a phone in a hurry: the number was plain
+text, so you had to remember it and dial it yourself.
+Changed: each emergency number in the line (112, 911, 999, 000; both
+in "999 or 112") is a tap-to-call link, underlined in the card's dark
+text colour and read out as "Call 112". The line's text is unchanged.
+The Trip plan e2e test checks the link. Service worker cache
+`waypoints-v108`. All tests pass: 65 unit, 68 e2e. Budget used:
+0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-17 — research
 
 Looked at: emergency numbers for the places a trip goes. EENA and the

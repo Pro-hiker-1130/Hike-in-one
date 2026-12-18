@@ -702,7 +702,18 @@ function renderTripGear(trip){
   renderTripWeatherCheck(trip);
   const sosEl = document.getElementById('tripEmergency'), sos = tripEmergencyNumbers(trip);
   sosEl.hidden = tripStatus(trip) !== 'planned' || !sos.length;
-  if(!sosEl.hidden) planLine(sosEl, 'Emergency: ' + emergencyText(sos) + ' — save it before you lose signal.');
+  if(!sosEl.hidden){
+    planLine(sosEl, 'Emergency: ' + emergencyText(sos) + ' — save it before you lose signal.');
+    // Each number is a tap-to-call link on a phone.
+    const rest = sosEl.lastChild, parts = rest.textContent.split(/\b(112|911|999|000)\b/);
+    rest.replaceWith(...parts.map((p, i) => {
+      if(i % 2 === 0) return p;
+      const a = document.createElement('a');
+      a.href = 'tel:' + p; a.className = 'tel-link'; a.textContent = p;
+      a.setAttribute('aria-label', 'Call ' + p);
+      return a;
+    }));
+  }
   const ess = document.getElementById('tripEssentials');
   ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
   if(!ess.hidden){
