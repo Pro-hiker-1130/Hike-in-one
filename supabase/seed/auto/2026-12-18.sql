@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Tarptent', 'Aeon Li', 'Tent body, no stakes', 'Shelter', 448, '{"capacity_persons": 1}', 'One-person Dyneema trekking-pole tent. Listed weight is 15.8 oz (448 g) for the tent body from Tarptent; reviewers weigh 16.5 to 16.8 oz, and about 19 oz with stakes and bags.', 'https://sectionhiker.com/tarptent-aeon-li-dyneema-dcf-tent-review/', 'seed'),
+('Columbia', 'Watertight II Jacket', 'Men''s M', 'Clothing', 383, '{"waterproof": true}', 'Budget packable rain jacket. Listed weight is about 383 g (13.5 oz) from Pack Hacker; Switchback Travel measured 13.7 oz for a medium.', 'https://packhacker.com/travel-gear/columbia/mens-watertight-ii-rain-jacket', 'seed'),
+('Mammut', 'Convey Tour HS Hooded Jacket', 'Men''s M', 'Clothing', 336, '{"waterproof": true}', 'Hardshell hiking jacket. Listed weight is 336 g for a medium from Mammut, Bergzeit and Galaxus.', 'https://www.bergzeit.co.uk/p/mammut-mens-convey-tour-hs-hoodie-jacket/1124395', 'seed')
+on conflict (normalized_key) do nothing;

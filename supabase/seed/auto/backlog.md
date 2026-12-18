@@ -242,3 +242,9 @@ pin down to "Skipped" with a reason.
 - Outdoor Research Ferrosi Summit Hooded (525 g stated vs 485 g measured), Aspire 3L, Interstellar: not confirmed.
 - Zpacks Triplex Classic: no official listing found.
 - Smartwool Active Ultralite Short Sleeve Tee: single retailer figure. Merino 150 Baselayer: only fabric weight found.
+- Tarptent Stratospire Li and Dipole 1 Li: no weight found.
+- The North Face Summit Papsura (224 g brand vs 266 g measured), Dryzzle Futurelight (single source), Venture 2 and Flash Dry: no weight found.
+- Sea to Summit Specter Wind Jacket and Ultra-Sil Nano Shirt: no weight found.
+- Mammut Kento Light and Aenergy IN Hybrid: no weight found.
+- Columbia Ampli-Dry II Shell and Silver Ridge Lite: no weight found.
+- Norrona Falketind Gore-Tex: 356 to 480 g across versions; Bitihorn and Senja: no weight found.
