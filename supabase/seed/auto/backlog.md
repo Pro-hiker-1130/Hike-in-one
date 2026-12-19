@@ -248,3 +248,9 @@ pin down to "Skipped" with a reason.
 - Mammut Kento Light and Aenergy IN Hybrid: no weight found.
 - Columbia Ampli-Dry II Shell and Silver Ridge Lite: no weight found.
 - Norrona Falketind Gore-Tex: 356 to 480 g across versions; Bitihorn and Senja: no weight found.
+- Vango Banshee 200 (2.4 kg, one retailer), F10 Xenon UL 2 (1.68 to 2.4 kg by version), Mirage Pro 200: conflicting or no figure.
+- Rab Cirrus Flex 2.0 (single retailer figure), Nexus pull-on and Alpha Flash: no weight found.
+- Terra Nova Superlite Quasar: no weight found.
+- Montbell Stretch Light Wind Parka and Dynamo Wind Parka: no weight found.
+- Big Agnes Blacktail 2 and Fly Creek HV UL1: no reliable figure. Fly Creek UL1: single REI figure.
+- Icebreaker 200 Oasis Leggings and Merino 125 Cool-Lite: not searched in depth.
