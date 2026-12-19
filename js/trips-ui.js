@@ -472,7 +472,7 @@ async function fetchForecast(lat, lon, from, to){
   const hit = forecastCache.get(key);
   if(hit && Date.now() - hit.at < 3600000) return hit.data;
   const url = FORECAST_URL + '?latitude=' + lat + '&longitude=' + lon + '&timezone=auto&start_date=' + from + '&end_date=' + to +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max';
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max';
   const res = await fetch(url);
   const data = await res.json();
   if(!res.ok || data.error || !data.daily) throw new Error(data.reason || 'Forecast unavailable');
@@ -854,7 +854,11 @@ function renderTripWeatherCheck(trip){
   const storm = d ? d.time.findIndex((t, i) => [95, 96, 99].includes(d.weather_code[i])) : -1;
   let windy = -1;
   if(d) d.time.forEach((t, i) => { if(d.wind_speed_10m_max[i] >= 48 && (windy < 0 || d.wind_speed_10m_max[i] > d.wind_speed_10m_max[windy])) windy = i; });
-  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0);
+  // UV: 6–7 is high and 8+ very high (WHO), and it rises about 10 % per 1,000 m.
+  const uvs = d && d.uv_index_max ? d.uv_index_max : [];
+  let sunny = -1;
+  uvs.forEach((u, i) => { if(u >= 6 && (sunny < 0 || u > uvs[sunny])) sunny = i; });
+  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0);
   if(el.hidden) return;
   const parts = [];
   if(storm >= 0) parts.push('thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
@@ -862,6 +866,11 @@ function renderTripWeatherCheck(trip){
     const w = Math.round(d.wind_speed_10m_max[windy]);
     parts.push('wind up to ' + w + ' km/h on ' + day(windy) + (w >= 64 ? ', enough to knock you off balance' : ', which makes walking hard') +
       ' on exposed ground, and summits are often windier');
+  }
+  if(sunny >= 0){
+    const u = Math.round(uvs[sunny]);
+    parts.push('UV up to ' + u + ' (' + (u >= 8 ? 'very high' : 'high') + ') on ' + day(sunny) +
+      ' — sun protection is essential, and UV is stronger up high');
   }
   planLine(el, 'Weather: ' + parts.join('; ') + '.', true);
 }

@@ -3,6 +3,21 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-19 — research
+
+Looked at: UV for hikers. WHO-based guidance bands the UV index as
+moderate (3–5), high (6–7) and very high (8–10), with sun protection
+essential from high, and says UV rises about 10 % per 1,000 m of
+altitude (snow adds more). I found no source for an "extreme 11+" band,
+so 8 and up is called very high. Budget used: 1 search, 0 fetches.
+Changed: the trip forecast now also asks Open-Meteo for each day's
+maximum UV index, and when it reaches 6 or more the amber "Weather:"
+line in the planning card adds "UV up to 8 (very high) on Sat 5 Dec —
+sun protection is essential, and UV is stronger up high". The forecast
+e2e test checks it alongside thunder and wind. Service worker cache
+`waypoints-v109`. All tests pass: 65 unit, 68 e2e.
+For the owner: nothing to decide.
+
 ## 2026-12-18 — polish
 
 Looked at: yesterday's "Emergency:" line in a planned trip's planning
