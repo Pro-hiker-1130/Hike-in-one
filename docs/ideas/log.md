@@ -3,6 +3,18 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-20 — polish
+
+Looked at: a planned trip's forecast rows on a 390 px phone after
+yesterday's UV change: the UV index was fetched but only appeared in
+the warning line, not on the days themselves.
+Changed: each forecast day ends with its UV index ("UV 3"), in amber
+bold from 6 (high), and "UV 8" never breaks across lines. Forecasts
+without UV data look as before. The forecast e2e test checks the
+values and the amber mark. Service worker cache `waypoints-v110`. All
+tests pass: 65 unit, 68 e2e. Budget used: 0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-19 — research
 
 Looked at: UV for hikers. WHO-based guidance bands the UV index as

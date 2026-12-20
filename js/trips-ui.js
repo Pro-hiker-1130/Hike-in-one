@@ -536,6 +536,14 @@ function renderTripWeather(trip, tks){
         'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].join(' · ');
       if(word){ const b = document.createElement('strong'); b.textContent = word; row.lastChild.append(b, ' · ' + rest); }
       else row.lastChild.textContent = rest;
+      // The day's UV, amber from 6 (high), where sun protection is a must.
+      const uv = d.uv_index_max ? d.uv_index_max[i] : null;
+      if(uv != null){
+        const u = document.createElement('span');
+        u.className = 'trip-weather-uv' + (uv >= 6 ? ' is-high' : '');
+        u.textContent = 'UV ' + Math.round(uv);
+        row.lastChild.append(' · ', u);
+      }
       el.appendChild(row);
     });
     const credit = document.createElement('p');

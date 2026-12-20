@@ -466,6 +466,18 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   assert.match(days[0], /Partly cloudy · 4 to 15 °C · rain 10 % · wind up to 18 km\/h$/);
   assert.match(days[1], /Rain · 6 to 11 °C · rain 80 % \(12\.5 mm\) · wind up to 32 km\/h$/);
   assert.equal(await page.$eval('#tripWeather .trip-weather-day strong', el => el.textContent), 'Partly cloudy', 'the weather word stands out');
+  // A forecast with UV shows it on each day, amber from 6.
+  assert.deepEqual(await page.evaluate(async ()=>{
+    const d = tripForecastDaily['trip_wx'], el = document.getElementById('tripWeather');
+    d.uv_index_max = [3.4, 7.6]; el.dataset.key = ''; forecastCache.forEach(v => { v.data.daily.uv_index_max = d.uv_index_max; });
+    renderTripWeather(trips.find(tr => tr.id === 'trip_wx'), tripTracks(trips.find(tr => tr.id === 'trip_wx')));
+    await new Promise(r => setTimeout(r, 50));
+    const out = [...el.querySelectorAll('.trip-weather-uv')].map(u => u.textContent + (u.classList.contains('is-high') ? '!' : ''));
+    forecastCache.forEach(v => { delete v.data.daily.uv_index_max; }); delete d.uv_index_max; el.dataset.key = '';
+    renderTripWeather(trips.find(tr => tr.id === 'trip_wx'), tripTracks(trips.find(tr => tr.id === 'trip_wx')));
+    await new Promise(r => setTimeout(r, 50));
+    return out;
+  }), ['UV 3', 'UV 8!']);
   assert.match(await text(page, '#tripWaterPlan'), /^Water: about [\d.]+ L on the longest day \(\d.* of walking, forecast high 15 °C\) — up to /, 'the water line uses the forecast');
   // The sleep system's rating against the forecast low (4.2 °C): only once there's a rated one packed.
   assert.ok(await page.isHidden('#tripSleepCheck'));
