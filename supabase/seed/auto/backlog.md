@@ -254,3 +254,9 @@ pin down to "Skipped" with a reason.
 - Montbell Stretch Light Wind Parka and Dynamo Wind Parka: no weight found.
 - Big Agnes Blacktail 2 and Fly Creek HV UL1: no reliable figure. Fly Creek UL1: single REI figure.
 - Icebreaker 200 Oasis Leggings and Merino 125 Cool-Lite: not searched in depth.
+- Robens Pioneer 2EX (2.5 to 2.9 kg), Arrow Head (1.3 vs 1.8 kg), Fell Rider 2: conflicting or no figure.
+- Helly Hansen Odin Mountain Infinity and Odin Minimalist Infinity: conflicting figures (160 to 720 g).
+- Craghoppers NosiLife Pro II (single retailer), Kiwi Pro, Lightweight Packable: not confirmed.
+- Patagonia Nano-Air Light Hybrid Hoody (discontinued, converted figure), Thermal Airlite, Capilene Air Hoody: not confirmed.
+- MSR Hubba Tour 2 (single retailer), Access 2, Freelite 1, Hubba Hubba 1: no reliable figure.
+- Arc'teryx Rho LT Zip Neck (225 to 245 g by year) and Cormac Crew: version-dependent, skipped.
