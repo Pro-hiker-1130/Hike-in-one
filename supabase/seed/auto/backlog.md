@@ -260,3 +260,8 @@ pin down to "Skipped" with a reason.
 - Patagonia Nano-Air Light Hybrid Hoody (discontinued, converted figure), Thermal Airlite, Capilene Air Hoody: not confirmed.
 - MSR Hubba Tour 2 (single retailer), Access 2, Freelite 1, Hubba Hubba 1: no reliable figure.
 - Arc'teryx Rho LT Zip Neck (225 to 245 g by year) and Cormac Crew: version-dependent, skipped.
+- Rab Microlight Alpine Down Jacket: already in the catalog as Microlight Alpine Jacket (467 g).
+- Rab Namche GTX and Arc Eco: no weight found.
+- Montane Spirit Lite Trousers (285 vs 245 g), Terra Stretch and Dyno Stretch pants: conflicting or no figure.
+- Patagonia Terravia Pack and Altvia Trail Pants: no weight found.
+- Salomon Outline and Bonatti jackets: several versions with different weights (307 to 490 g).
