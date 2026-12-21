@@ -866,7 +866,12 @@ function renderTripWeatherCheck(trip){
   const uvs = d && d.uv_index_max ? d.uv_index_max : [];
   let sunny = -1;
   uvs.forEach((u, i) => { if(u >= 6 && (sunny < 0 || u > uvs[sunny])) sunny = i; });
-  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0);
+  // Ice: a frosty night (low at or below 0 °C), or freezing rain/drizzle (WMO 56, 57, 66, 67), which glazes
+  // paths that only look wet; light traction helps on icy paths and low-angle ice.
+  let frost = -1;
+  if(d) (d.temperature_2m_min || []).forEach((t, i) => { if(t != null && t <= 0 && (frost < 0 || t < d.temperature_2m_min[frost])) frost = i; });
+  const glaze = d ? d.time.findIndex((t, i) => [56, 57, 66, 67].includes(d.weather_code[i])) : -1;
+  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0);
   if(el.hidden) return;
   const parts = [];
   if(storm >= 0) parts.push('thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
@@ -874,6 +879,11 @@ function renderTripWeatherCheck(trip){
     const w = Math.round(d.wind_speed_10m_max[windy]);
     parts.push('wind up to ' + w + ' km/h on ' + day(windy) + (w >= 64 ? ', enough to knock you off balance' : ', which makes walking hard') +
       ' on exposed ground, and summits are often windier');
+  }
+  if(glaze >= 0) parts.push('freezing rain possible on ' + day(glaze) + ', which glazes paths that only look wet');
+  if(frost >= 0){
+    const t = Math.round(d.temperature_2m_min[frost]);
+    parts.push('frost down to ' + (t < 0 ? '\u2212' : '') + Math.abs(t) + ' °C on ' + day(frost) + ' — expect icy patches; light traction (microspikes) helps');
   }
   if(sunny >= 0){
     const u = Math.round(uvs[sunny]);

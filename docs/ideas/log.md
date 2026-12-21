@@ -3,6 +3,23 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-21 — research
+
+Looked at: icy trails. Gear guides (Section Hiker, Altitude Sports,
+Walks4All, Backpacker) agree that light traction such as microspikes
+suits icy paths, packed snow and low-angle ice (crampons for steep or
+glaciated ground), and that freezing rain can glaze surfaces that only
+look wet. Budget used: 1 search, 0 fetches.
+Changed: the amber "Weather:" line in a planned trip's planning card
+now also flags a night at or below 0 °C ("frost down to −4 °C on Thu
+— expect icy patches; light traction (microspikes) helps") and
+freezing rain or drizzle in the forecast's weather codes ("freezing
+rain possible on Fri, which glazes paths that only look wet"). The
+forecast e2e test checks both alongside storms, wind and UV. Service
+worker cache `waypoints-v111`. All tests pass: 65 unit, 68 e2e.
+For the owner: the forecast is for the route's start; higher up it is
+colder, so frost can show up there even when the start stays above 0.
+
 ## 2026-12-20 — polish
 
 Looked at: a planned trip's forecast rows on a 390 px phone after
