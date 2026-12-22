@@ -494,7 +494,8 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     const d = tripForecastDaily['trip_wx'], keep = [d.weather_code, d.wind_speed_10m_max, d.temperature_2m_min];
     d.weather_code = [95, 66]; d.wind_speed_10m_max = [30, 70.4]; d.uv_index_max = [5.2, 8.4]; d.temperature_2m_min = [-3.6, 2];
     renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
-    const el = document.getElementById('tripWeatherCheck'), out = [el.textContent.replace(/on \w{3} \d+ \w{3} \d{4}/g, 'on DAY'), el.classList.contains('needs-attention')];
+    const el = document.getElementById('tripWeatherCheck'), out = [el.textContent.replace(/on \w{3} \d+ \w{3} \d{4}/g, 'on DAY'), el.classList.contains('needs-attention'),
+      el.querySelectorAll('.plan-sublist li').length];
     [d.weather_code, d.wind_speed_10m_max, d.temperature_2m_min] = keep; delete d.uv_index_max; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
     return out;
   });
@@ -502,7 +503,7 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     'wind up to 70 km/h on DAY, enough to knock you off balance on exposed ground, and summits are often windier; ' +
     'freezing rain possible on DAY, which glazes paths that only look wet; ' +
     'frost down to −4 °C on DAY — expect icy patches; light traction (microspikes) helps; ' +
-    'UV up to 8 (very high) on DAY — sun protection is essential, and UV is stronger up high.', true]);
+    'UV up to 8 (very high) on DAY — sun protection is essential, and UV is stronger up high.', true, 5], 'five warnings, as a short list');
   assert.ok(await page.isHidden('#tripWeatherCheck'), 'calm again');
   assert.deepEqual(asked, [['46.02', '7.75', soon, isoInDays(4)]], 'only the rounded start point and the dates are sent');
   await page.evaluate(()=> renderTripDetail());

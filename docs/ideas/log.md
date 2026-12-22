@@ -3,6 +3,21 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-22 — polish
+
+Looked at: a planned trip's planning card on a 390 px phone with a
+stormy, windy, frosty, sunny forecast. The amber "Weather:" line had
+grown to up to five warnings run together with semicolons, a long
+block that was hard to scan.
+Changed: when there are two or more weather warnings, they show as a
+short bulleted list under the bold "Weather:" lead-in; a single
+warning stays one sentence. The words are the same (the line's text
+reads identically), and the dot marking it as needing action stays.
+The forecast e2e test checks the five-item list. Service worker cache
+`waypoints-v112`. All tests pass: 65 unit, 68 e2e. Budget used:
+0 searches, 0 fetches.
+For the owner: nothing to decide.
+
 ## 2026-12-21 — research
 
 Looked at: icy trails. Gear guides (Section Hiker, Altitude Sports,

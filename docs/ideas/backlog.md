@@ -105,6 +105,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-19 — High UV from the trip forecast (research)
 - 2026-12-20 — UV index on each forecast day (polish)
 - 2026-12-21 — Frost and freezing rain from the trip forecast (research)
+- 2026-12-22 — Several weather warnings show as a short list (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

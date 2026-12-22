@@ -926,6 +926,8 @@ label.ghost-btn{display:inline-flex;align-items:center;cursor:pointer;}
 .trip-plan-notes > .food-plan{margin:0;padding:9px 0;line-height:1.45;}
 .trip-plan-notes > p:not([hidden]) ~ p:not([hidden]){border-top:1px solid var(--line);}
 .trip-plan-notes strong{font-weight:600;color:var(--parchment);}
+.plan-sublist{margin:4px 0 0;padding-left:18px;}
+.plan-sublist li + li{margin-top:3px;}
 .trip-plan-notes .tel-link{color:var(--parchment);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 @keyframes plan-line-in{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
 .trip-plan-notes > .plan-line-in{animation:plan-line-in .35s ease-out;}

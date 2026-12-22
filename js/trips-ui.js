@@ -891,6 +891,19 @@ function renderTripWeatherCheck(trip){
       ' — sun protection is essential, and UV is stronger up high');
   }
   planLine(el, 'Weather: ' + parts.join('; ') + '.', true);
+  // Several warnings read better as a short list than one long sentence
+  // (same words; the spaces between items keep the text as it was).
+  if(parts.length > 1){
+    const ul = document.createElement('ul');
+    ul.className = 'plan-sublist';
+    parts.forEach((p, i)=>{
+      if(i) ul.append(' ');
+      const li = document.createElement('li');
+      li.textContent = p + (i < parts.length - 1 ? ';' : '.');
+      ul.append(li);
+    });
+    el.lastChild.replaceWith(' ', ul);
+  }
 }
 
 function renderTripFoodPlan(trip, gearList){
