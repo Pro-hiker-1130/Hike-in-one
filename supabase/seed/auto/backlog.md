@@ -265,3 +265,10 @@ pin down to "Skipped" with a reason.
 - Montane Spirit Lite Trousers (285 vs 245 g), Terra Stretch and Dyno Stretch pants: conflicting or no figure.
 - Patagonia Terravia Pack and Altvia Trail Pants: no weight found.
 - Salomon Outline and Bonatti jackets: several versions with different weights (307 to 490 g).
+- Big Agnes Copper Spur HV UL2 Bikepack: trail weight 1330 g to 1580 g by source. Fly Creek HV UL1: no figure.
+- Mountain Hardwear Nimbus UL 2 (2 lb trail vs 2.21 lb listed), Bridger and Lightwedge 2: unclear or no weight.
+- Sea to Summit Telos TR1 and Specter TP1: no weight found.
+- Durston Drop Ultra and X-Mid Solid: no weight found.
+- Zpacks Plex Solo Pro (373 to 412 g), Hexamid (single page) and Plex Solo Plus: conflicting or no figure.
+- Smartwool Active Fleece and Hike Light Crew; Outdoor Research Zendo: no weight found.
+- Marmot Mica and PreCip Eco Pro (single retailer figures); PreCip Eco Pants, Minimalist Pro, Trestles Elite Eco: no weight found.

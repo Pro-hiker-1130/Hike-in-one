@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Sea to Summit', 'Alto TR1', 'Minimum trail weight', 'Shelter', 938, '{"capacity_persons": 1}', 'One-person semi-freestanding ultralight tent. Listed minimum trail weight is 938 g on Sea to Summit''s EU site; REI and Dick''s list 2 lb 1 oz.', 'https://rei.com/product/189383/sea-to-summit-alto-tr-1-tent', 'seed'),
+('Outdoor Research', 'Helium Rain Pants', 'Men''s', 'Clothing', 190, '{"waterproof": true}', 'Ultralight waterproof rain pants. Listed weight is 190 g (6.7 oz) on REI; a bikepacking review measured 192 g in a large.', 'https://rei.com/product/166199/outdoor-research-helium-rain-pants-mens', 'seed'),
+('Smartwool', 'Merino Sport Ultra Light Hoodie', 'Men''s', 'Clothing', 144, '{"waterproof": false}', 'Light merino blend hoodie. Listed weight is 144 g (5.1 oz) on Trailspace; OutdoorGearLab weighed a small at 4.8 oz.', 'https://www.trailspace.com/gear/smartwool/merino-sport-ultra-light-hoodie/', 'seed')
+on conflict (normalized_key) do nothing;
