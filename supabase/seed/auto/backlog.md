@@ -272,3 +272,9 @@ pin down to "Skipped" with a reason.
 - Zpacks Plex Solo Pro (373 to 412 g), Hexamid (single page) and Plex Solo Plus: conflicting or no figure.
 - Smartwool Active Fleece and Hike Light Crew; Outdoor Research Zendo: no weight found.
 - Marmot Mica and PreCip Eco Pro (single retailer figures); PreCip Eco Pants, Minimalist Pro, Trestles Elite Eco: no weight found.
+- Arc'teryx Squamish Hoody: already in the catalog. Konseal Hoody: no weight found.
+- Patagonia Houdini Pants, Baggies Shorts: no weight found. Strider Pro 7" Shorts: only a rounded 4 oz figure.
+- Fjallraven Bergtagen Lite Eco-Shell jacket and trousers: single retailer figures. Abisko Lite Trousers and Keb Eco-Shell: no weight found.
+- Montane Phase Waterproof Pants (350 vs 410 g), Fireball Vest, Respond Hoodie, Anti-Freeze: conflicting or no figure.
+- Mountain Equipment Switch Vest (discontinued) and Aeon Vest: skipped.
+- Zpacks Ventum: no weight found.
