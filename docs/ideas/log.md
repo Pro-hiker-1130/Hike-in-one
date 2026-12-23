@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-23 — research
+
+- **Looked at:** packing-list apps on the App Store (The Pack List, HikerKit, Backpacking List, Packstack). Several keep a wishlist next to owned gear and show what it would cost.
+- **Changed:** the Gear Room stats now show a small "Wishlist: N items · cost · weight" line when the wishlist has items. Tapping it opens the gear list filtered to the wishlist. The line stays hidden when the wishlist is empty.
+- **Tests:** new e2e test "gear: the wishlist line totals its cost and weight, and opens the wishlist". 65 unit and 69 e2e tests pass. Cache bumped to v113.
+- **Next:** polish day.
+
 ## 2026-12-22 — polish
 
 Looked at: a planned trip's planning card on a 390 px phone with a

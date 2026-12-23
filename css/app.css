@@ -269,6 +269,11 @@ select:focus-visible, textarea:focus-visible{
 .gear-wear-notice{margin:12px 24px 0;max-width:820px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.45;flex:none;
   background:#FBF1E0;color:#7A4B0E;border:1px solid rgba(208,138,30,0.35);}
 .gear-wear-notice[hidden]{display:none;}
+.gear-wishlist-line{display:block;flex:none;margin:10px 24px 0;padding:0;border:0;background:none;font:inherit;font-size:13px;
+  color:var(--muted);text-align:left;cursor:pointer;text-decoration:underline dashed;text-underline-offset:3px;}
+.gear-wishlist-line:hover{color:var(--parchment);}
+.gear-wishlist-line[hidden]{display:none;}
+@media (max-width:760px){ .gear-wishlist-line{margin-left:12px;margin-right:12px;} }
 .gear-wear-notice .gear-wear-link{font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0;}
 .gear-wear-notice .gear-wear-link:hover{background:none;text-decoration-thickness:2px;}
 @media (max-width:760px){ .gear-wear-notice{margin-left:12px;margin-right:12px;} }

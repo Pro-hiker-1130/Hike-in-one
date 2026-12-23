@@ -269,6 +269,11 @@ document.getElementById('gearForm').addEventListener('input', ()=> syncGearMoreD
 document.getElementById('gearForm').addEventListener('change', ()=> syncGearMoreDetails(false));
 document.getElementById('addGearBtnGarage').addEventListener('click', ()=> openCatalogBrowser(null));
 document.getElementById('viewAllGearBtn').addEventListener('click', ()=> showCategory('ALL'));
+document.getElementById('gearWishlistLine').addEventListener('click', ()=>{
+  showCategory('ALL');
+  document.getElementById('gearStatusFilter').value = 'wishlist';
+  renderGearGrid(); updateCategoryViewHeader();
+});
 document.getElementById('gearCsvBtn').addEventListener('click', downloadGearCsv);
 document.getElementById('gearCsvInput').addEventListener('change', e=>{
   const file = e.target.files[0];

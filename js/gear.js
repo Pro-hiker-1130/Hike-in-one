@@ -294,6 +294,17 @@ function renderGearStats(){
   const valueEl = document.getElementById('gearStatValue');
   valueEl.textContent = value ? formatMoney(value, currencyLabel) : '—';
   valueEl.title = value ? priced.length + ' of ' + owned.length + ' owned items have a price' : 'Add prices to your gear (More details in the gear form) to see its value';
+  // The wishlist at a glance: what it would cost and weigh; tap to see it.
+  const wish = gearItems.filter(g => g.status === 'wishlist');
+  const wl = document.getElementById('gearWishlistLine');
+  wl.hidden = !wish.length;
+  if(wish.length){
+    const wPriced = wish.filter(g => g.price), wCur = new Set(wPriced.map(g => g.currency || 'EUR'));
+    const wValue = wPriced.reduce((s, g) => s + g.price * (g.quantity || 1), 0);
+    const wWeight = wish.reduce((s, g) => s + (g.weightGrams || 0) * (g.quantity || 1), 0);
+    wl.textContent = ['Wishlist: ' + wish.length + ' item' + (wish.length !== 1 ? 's' : ''),
+      wValue ? formatMoney(wValue, wCur.size === 1 ? [...wCur][0] : 'mixed') : '', wWeight ? formatWeight(wWeight) : ''].filter(Boolean).join(' · ');
+  }
   // Like a shoe-mileage reminder: active gear at (or past) the lifespan you set.
   const worn = gearItems.filter(g => g.status === 'active').map(g => ({ g, w: gearWear(g) })).filter(x => x.w && x.w.level === 'worn')
     .sort((a, b) => b.w.ratio - a.w.ratio);

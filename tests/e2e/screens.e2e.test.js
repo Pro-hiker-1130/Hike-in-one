@@ -867,6 +867,19 @@ test('gear: "Most used" sorts by completed trips, unused gear last', { skip: !pl
   assert.deepEqual(errors, []);
 });
 
+test('gear: the wishlist line totals its cost and weight, and opens the wishlist', { skip: !playwright }, async t=>{
+  const { page, errors } = await launch(t);
+  await page.click('.nav-tab[data-page="gear"]');
+  // The seeded wishlist: one 298 g item with no price.
+  assert.equal(await text(page, '#gearWishlistLine'), 'Wishlist: 1 item · 298 g');
+  await page.evaluate(()=>{ gearItems.push({ id: 'w2', name: 'Lighter tent', category: 'Shelter', weightGrams: 900, quantity: 1, status: 'wishlist', price: 450, currency: 'EUR' }); refreshGear(); });
+  assert.match(await text(page, '#gearWishlistLine'), /^Wishlist: 2 items · .*450.* · 1\.2 kg$/);
+  await page.click('#gearWishlistLine');
+  assert.equal(await page.inputValue('#gearStatusFilter'), 'wishlist');
+  assert.deepEqual((await page.$$eval('#gearGrid .gear-card-name', els => els.map(e => e.textContent))).sort(), ['Distance Carbon Z', 'Lighter tent']);
+  assert.deepEqual(errors, []);
+});
+
 test('gear: Download CSV saves the whole list, grouped by category, safe for spreadsheets', { skip: !playwright }, async t=>{
   const { page, errors } = await launch(t);
   await page.click('.nav-tab[data-page="gear"]');
