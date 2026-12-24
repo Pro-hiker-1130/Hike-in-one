@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Rab', 'Cirrus Flex Hooded Jacket', 'Men''s M', 'Clothing', 446, '{"waterproof": false, "insulation": "synthetic"}', 'Stretchy synthetic insulated hooded jacket. Listed weight is 446 g (15.7 oz) for a medium on Rab Canada and Cotswold Outdoor; Walkhighlands weighed a large at 404 g.', 'https://rab.equipment/ca/mens-cirrus-flex-insulated-hooded-jacket', 'seed'),
+('Outdoor Research', 'Ferrosi Summit Hooded Jacket', 'Men''s L, stated weight', 'Clothing', 525, '{"waterproof": false}', 'Durable softshell mountaineering hooded jacket. Stated weight is 525 g for a large; REI lists 1 lb 2.6 oz and Blister measured 485 g in a medium.', 'https://www.rei.com/product/895368', 'seed'),
+('Mountain Hardwear', 'Ghost Whisperer UL Hoody', 'Men''s', 'Clothing', 189, '{"waterproof": false, "insulation": "down"}', 'Ultralight down hoody. Listed weight is 189 g (6.7 oz) on Mountain Hardwear Canada and REI.', 'https://www.mountainhardwear.ca/en/p/mens-ghost-whisperer-ul-hoody-1898881.html', 'seed')
+on conflict (normalized_key) do nothing;

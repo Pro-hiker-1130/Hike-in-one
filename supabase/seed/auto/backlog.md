@@ -278,3 +278,9 @@ pin down to "Skipped" with a reason.
 - Montane Phase Waterproof Pants (350 vs 410 g), Fireball Vest, Respond Hoodie, Anti-Freeze: conflicting or no figure.
 - Mountain Equipment Switch Vest (discontinued) and Aeon Vest: skipped.
 - Zpacks Ventum: no weight found.
+- Rab Borealis, Nexus Hoody, Capacitor: no weight found. Cirrus Flex non-hooded jacket (388 g, single).
+- Patagonia Nano Puff Vest (single REI figure), Down Sweater Vest, Micro D Pullover: no reliable figure.
+- Arc'teryx Atom Vest (195 vs 230 to 250 g by version), Delta Jacket: skipped.
+- Outdoor Research Ferrosi DuraPrint Hoodie (single retailer figure), Ferrosi 8-inch Shorts, Argon Hoodie: no weight found.
+- Forclaz MT900 men's down jacket (fill weight only), MT500 rain jacket, Windbreaker: no total weight found.
+- Mountain Hardwear Kor Strata Hoody, Exposure/2: no weight found.
