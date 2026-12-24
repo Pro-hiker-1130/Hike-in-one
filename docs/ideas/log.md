@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-24 — polish
+
+- **Looked at:** yesterday's wishlist line in the Gear Room, on a 390 px phone. It was a bare 13 px text link: a small tap target with no hint that it opens anything, and no hover or focus state of its own.
+- **Changed:** the line now has a comfortable padded tap area. On hover or keyboard focus it gets a soft background, and a small "›" arrow after the text nudges right. The text still lines up with the stat cards. Under reduced motion the arrow doesn't move. The arrow is CSS only, so the line's text is unchanged.
+- **Tests:** 65 unit and 69 e2e tests pass. Cache bumped to v114. Budget used: 0 searches, 0 fetches.
+- **Next:** research day.
+
 ## 2026-12-23 — research
 
 - **Looked at:** packing-list apps on the App Store (The Pack List, HikerKit, Backpacking List, Packstack). Several keep a wishlist next to owned gear and show what it would cost.
