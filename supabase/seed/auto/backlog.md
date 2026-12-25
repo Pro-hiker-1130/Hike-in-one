@@ -284,3 +284,9 @@ pin down to "Skipped" with a reason.
 - Outdoor Research Ferrosi DuraPrint Hoodie (single retailer figure), Ferrosi 8-inch Shorts, Argon Hoodie: no weight found.
 - Forclaz MT900 men's down jacket (fill weight only), MT500 rain jacket, Windbreaker: no total weight found.
 - Mountain Hardwear Kor Strata Hoody, Exposure/2: no weight found.
+- Vango Soul 300 (2.7 vs 2.92 kg), Scafell 200 (2.5 vs 3.42 kg), Banshee 300, Helix 200: conflicting or single-source.
+- Robens Starlight 1 (1.7 vs 1.88 kg), Voyager 2 (2.6 to 2.8 kg), Lodge 2 (single), Blade: conflicting or no figure.
+- Naturehike Cloud Peak 2 (2.1 vs 2.26 kg), Cycling 1, Mongar 3, Taga 2: conflicting or no figure.
+- MSR Access 1 (single REI figure) and Habitude 2: no reliable figure.
+- Marmot Tungsten 2P, Limelight 2P, Catalyst 2P: REI figures conflict or include footprint.
+- Hilleberg Anjan 2 GT (1.8 to 2.1 kg), Anjan 3 GT: conflicting. Salewa Alpine Hemp and Litetrek Pro: no weight found.

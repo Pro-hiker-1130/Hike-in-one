@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('MSR', 'Hubba Hubba Bikepack 1', 'Minimum weight', 'Shelter', 935, '{"capacity_persons": 1}', 'One-person freestanding tent with a short pack size. Listed minimum weight is 2 lb 1 oz (0.9 kg) on MSR and REI.', 'https://cascadedesigns.com/products/hubba-hubba-bikepack-1-person-tent', 'seed'),
+('MSR', 'Hubba Hubba Bikepack 2', 'Minimum weight', 'Shelter', 1390, '{"capacity_persons": 2}', 'Two-person freestanding tent with a short pack size. Listed minimum weight is 3 lb 1 oz (1.4 kg) on MSR.', 'https://cascadedesigns.com/products/hubba-hubba-bikepack-2-person-tent', 'seed'),
+('MSR', 'Elixir 1', 'Minimum weight', 'Shelter', 1840, '{"capacity_persons": 1}', 'One-person freestanding budget backpacking tent. Listed minimum weight is 4 lb 1 oz (1.84 kg) on Cascade Designs and REI.', 'https://cascadedesigns.com/de-eu/products/elixir-1-backpacking-tent', 'seed'),
+('Hilleberg', 'Rogen 3', 'Minimum weight', 'Shelter', 2200, '{"capacity_persons": 3}', 'Three-person three-season tunnel tent. Listed minimum weight is 2.2 kg (outer, inner and poles only) on Hilleberg; packed weight is 2.5 kg.', 'https://hilleberg.com/tent/yellow-label-tents/rogen-3/', 'seed')
+on conflict (normalized_key) do nothing;
