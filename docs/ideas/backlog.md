@@ -16,6 +16,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - Profile ↔ map link on the trip page too (needs a small map there) — Footpath — same help when reviewing a hike — M
 - A diary line per hike ("windy on the ridge, saw ibex"), shown on the trip page and in the memory card — SummitLynx — remembering the day — M (new saved field)
 
+- Trailheads you can reach by bus or train: show public-transport stops near a planned start (needs stop data) — Outdooractive — car-free hikes — L
 ## Polish
 
 
@@ -108,6 +109,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-22 — Several weather warnings show as a short list (polish)
 - 2026-12-23 — Wishlist line in the Gear Room: cost and weight, opens the wishlist (research)
 - 2026-12-24 — Wishlist line: bigger tap area, hover/focus state, arrow hint (polish)
+- 2026-12-25 — Getting there: bus and train directions to a planned start (research)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)

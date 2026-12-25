@@ -697,10 +697,15 @@ test('trips: "Trip plan" copies a plan to leave with someone — route, days, wa
   });
   assert.ok(await page.isHidden('#tripPlanTextBtn'), 'only for planned trips');
   assert.ok(await page.isHidden('#tripDirectionsLink'), 'directions only for planned trips');
+  assert.ok(await page.isHidden('#tripTransit'), 'transit line only for planned trips');
   await page.evaluate(()=> showTripDetail('trip_plan2'));
   // Directions to the start, opened in the maps app in a new tab.
   assert.equal(await page.getAttribute('#tripDirectionsLink', 'href'), 'https://www.google.com/maps/dir/?api=1&destination=46.02345,7.74912');
   assert.equal(await page.getAttribute('#tripDirectionsLink', 'target'), '_blank');
+  // Bus and train to the start, too.
+  assert.equal(await text(page, '#tripTransit'), 'Getting there: bus and train to the start — check the last ride back too.');
+  assert.equal(await page.getAttribute('#tripTransit a', 'href'), 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=46.02345,7.74912');
+  assert.equal(await page.getAttribute('#tripTransit a', 'target'), '_blank');
   await page.click('#tripPlanTextBtn');
   await page.waitForSelector('#globalToast:not([hidden])');
   assert.match(await text(page, '#globalToast'), /^Trip plan copied/);

@@ -722,6 +722,19 @@ function renderTripGear(trip){
       return a;
     }));
   }
+  // Getting there without a car: public-transport directions to the start,
+  // handed to the maps app only when tapped.
+  const transitEl = document.getElementById('tripTransit');
+  const transitStart = tripStatus(trip) === 'planned' ? tripStartPoint(tripTracks(trip)) : null;
+  transitEl.hidden = !transitStart;
+  if(transitStart){
+    planLine(transitEl, 'Getting there: ');
+    const a = document.createElement('a');
+    a.className = 'tel-link'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + transitStart[0].toFixed(5) + ',' + transitStart[1].toFixed(5);
+    a.textContent = 'bus and train to the start';
+    transitEl.append(a, ' — check the last ride back too.');
+  }
   const ess = document.getElementById('tripEssentials');
   ess.hidden = tripStatus(trip) !== 'planned' || !gearList.length;
   if(!ess.hidden){

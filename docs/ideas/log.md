@@ -3,6 +3,14 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-25 — research
+
+- **Looked at:** Outdooractive's app listing and recent reviews (1 search, 0 fetches). Its route planner lets hikers pick routes they can reach by train or bus. Reviewers also value its difficulty labels; this app already has those.
+- **Changed:** a planned trip's planning card now ends with a "Getting there:" line. Its "bus and train to the start" link opens public-transport directions to the route's start in the maps app, followed by "check the last ride back too." It shows only for planned trips with a route. The Directions button (driving) stays as it was.
+- **Idea noted:** showing bus and train stops near a planned start (L, needs stop data).
+- **Tests:** the "Trip plan" e2e test checks the line's text and link. 65 unit and 69 e2e tests pass. Cache bumped to v115.
+- **Next:** polish day.
+
 ## 2026-12-24 — polish
 
 - **Looked at:** yesterday's wishlist line in the Gear Room, on a 390 px phone. It was a bare 13 px text link: a small tap target with no hint that it opens anything, and no hover or focus state of its own.
