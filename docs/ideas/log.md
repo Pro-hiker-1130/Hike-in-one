@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-26 — polish
+
+- **Looked at:** a planned trip's page on a 390 px phone. The Directions button and the new "Getting there" link both leave the app for the maps app in a new tab, but nothing said so.
+- **Changed:** both now show a small "↗" arrow after their text. It nudges up and right on hover or keyboard focus, and stays still under reduced motion. Screen readers hear "(opens in a new tab)" instead of the arrow. It's CSS only, so link text and tests are unchanged. Credit links (Open-Meteo, BRouter, Waymarked Trails) are left plain.
+- **Tests:** 65 unit and 69 e2e tests pass. Cache bumped to v116. Budget used: 0 searches, 0 fetches.
+- **Next:** research day.
+
 ## 2026-12-25 — research
 
 - **Looked at:** Outdooractive's app listing and recent reviews (1 search, 0 fetches). Its route planner lets hikers pick routes they can reach by train or bus. Reviewers also value its difficulty labels; this app already has those.

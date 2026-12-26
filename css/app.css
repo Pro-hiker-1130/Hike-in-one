@@ -1587,3 +1587,17 @@ input.gear-check-search{
 .gr-progress-credit a{color:inherit;}
 .gr-map-note{background:rgba(255,255,255,.94);color:var(--parchment);font-size:12px;padding:5px 10px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2);}
 .gr-map-note[hidden]{display:none;}
+
+/* Links that leave the app for the maps app: a small arrow says so
+   (screen readers hear "opens in a new tab" instead). */
+.ghost-btn[target="_blank"]::after,.trip-plan-notes a[target="_blank"]::after{
+  content:"\2197" / " (opens in a new tab)";display:inline-block;margin-left:4px;font-size:.85em;
+  text-decoration:none;opacity:.7;transition:transform .2s ease-out,opacity .2s;}
+.ghost-btn[target="_blank"]:hover::after,.ghost-btn[target="_blank"]:focus-visible::after,
+.trip-plan-notes a[target="_blank"]:hover::after,.trip-plan-notes a[target="_blank"]:focus-visible::after{
+  transform:translate(2px,-2px);opacity:1;}
+@media (prefers-reduced-motion: reduce){
+  .ghost-btn[target="_blank"]::after,.trip-plan-notes a[target="_blank"]::after{transition:none;}
+  .ghost-btn[target="_blank"]:hover::after,.ghost-btn[target="_blank"]:focus-visible::after,
+  .trip-plan-notes a[target="_blank"]:hover::after,.trip-plan-notes a[target="_blank"]:focus-visible::after{transform:none;}
+}
