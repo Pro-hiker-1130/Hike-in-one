@@ -290,3 +290,11 @@ pin down to "Skipped" with a reason.
 - MSR Access 1 (single REI figure) and Habitude 2: no reliable figure.
 - Marmot Tungsten 2P, Limelight 2P, Catalyst 2P: REI figures conflict or include footprint.
 - Hilleberg Anjan 2 GT (1.8 to 2.1 kg), Anjan 3 GT: conflicting. Salewa Alpine Hemp and Litetrek Pro: no weight found.
+- Montbell Versalite Jacket: already in the catalog. Storm Cruiser, Tachyon Anorak, Chameece: no weight found.
+- Jack Wolfskin Activate Light pants (single brand figure, 240 vs 275 g by cut), Glastal: no reliable figure.
+- Rab Downpour Plus 2.0, Arc Eco pants, Namche pants: no reliable weight (190 to 271 g across Downpour pants).
+- Patagonia Granite Crest Pants, Torrentshell 3L Pullover, Capilene Thermal Weight Zip-Neck: no weight found. Torrentshell 3L Pants already in catalog.
+- Icebreaker 200 Oasis Leggings (200 vs 173 g), 125 Cool-Lite Sphere (single figure): skipped.
+- Berghaus Deluge Pro 3.0 shell and Paclite 2.0: no weight found.
+- Columbia Titan Pass, Triple Canyon: no weight found. Salomon Wayfarer pants (265 to 292 g by version), Outspeed, Cross Rain: unclear.
+- Marmot PreCip Eco Pants (single retailer figure), Minimalist Pant, Rom 2.0, Gravity: no reliable figure.
