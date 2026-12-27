@@ -298,3 +298,9 @@ pin down to "Skipped" with a reason.
 - Berghaus Deluge Pro 3.0 shell and Paclite 2.0: no weight found.
 - Columbia Titan Pass, Triple Canyon: no weight found. Salomon Wayfarer pants (265 to 292 g by version), Outspeed, Cross Rain: unclear.
 - Marmot PreCip Eco Pants (single retailer figure), Minimalist Pant, Rom 2.0, Gravity: no reliable figure.
+- Kelty Late Start 1P and Discovery Trail 1/2, Far Out 2, Salida 2: trail vs packed weights conflict or unclear.
+- Easy Camp Trek 200 and Coleman Cobra 2: no weight or single source.
+- Haglofs Rugged Standard Pant (709 vs 800 g), Roc Spirit, Tempo Trail: conflicting or no weight.
+- Norrona Falketind flex1 pants, Svalbard lightweight, Bitihorn Active 2.0: single or conflicting figures.
+- Six Moon Designs Haven (2 lb 2 oz vs 2 lb 6 oz), Gossamer Gear Whisper: conflicting or no weight. Tarptent Stratospire (non-Li) and Ultra: not confirmed.
+- Salomon Outline 1 shirt, Under Armour/Nike/Adidas shirts: single or no weight.

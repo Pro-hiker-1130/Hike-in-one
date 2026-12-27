@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Tarptent', 'Stratospire Li', null, 'Shelter', 850, '{"capacity_persons": 2}', 'Two-person trekking-pole Dyneema tent. Listed weight is about 1 lb 14 oz (850 g) on GearJunkie and Switchback Travel, without stakes.', 'https://gearjunkie.com/product/tarptent-stratospire-li', 'seed'),
+('Six Moon Designs', 'Lunar Duo', 'Without stakes or poles', 'Shelter', 1275, '{"capacity_persons": 2}', 'Two-person trekking-pole tent. Listed weight is about 2 lb 13 oz (1275 g) without stakes or poles on CleverHiker and Switchback Travel.', 'https://switchbacktravel.com/backpacking-tent-weight-comparison-chart', 'seed'),
+('Easy Camp', 'Energy 200', null, 'Shelter', 2200, '{"capacity_persons": 2}', 'Budget two-person tunnel tent. Listed weight is 2.2 kg at several UK retailers; the Compact version is 2.35 kg.', 'https://leisureshopdirect.com/outdoor/tents/easy-camp-tents/easy-camp-tent-energy-200', 'seed'),
+('Columbia', 'Diamond Peak Pro Short Sleeve Shirt', 'Men''s M', 'Clothing', 145, '{"waterproof": false}', 'Lightweight technical hiking shirt. Listed weight is 145 g (5.11 oz) based on size medium on Columbia.', 'https://www.columbia.com/p/mens-diamond-peak-pro-short-sleeve-shirt-2157201.html', 'seed')
+on conflict (normalized_key) do nothing;
