@@ -194,6 +194,12 @@ function tripMissingEssentials(trip){
   return TEN_ESSENTIALS.filter(([, cats, re]) =>
     !items.some(g => cats.includes(g.category) || (re && re.test(g.name + ' ' + (g.model || ''))))).map(([label]) => label);
 }
+// A rain jacket or other waterproof among the packed items (a pack's rain
+// cover doesn't count).
+const RAIN_GEAR_RE = /rain ?(jacket|coat|shell|wear|gear|suit|pants|trousers)|hard ?shell|\bshell\b|waterproof|poncho|gore-?tex|anorak/i;
+function tripHasRainGear(trip){
+  return tripGearItemsList(trip).some(g => RAIN_GEAR_RE.test(g.name + ' ' + (g.model || '')));
+}
 // Emergency numbers where a trip goes, only those with a clear source:
 // 112 across the EU and much of Europe (EENA, European Commission), 911 in
 // North America, 999 in the UK and Hong Kong, 000 in Australia. Elsewhere

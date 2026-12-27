@@ -516,7 +516,7 @@ function renderTripWeather(trip, tks){
     if(currentTripId === trip.id){
       // Lines that appear because the forecast arrived fade in, so the change is seen.
       const ids = ['tripSleepCheck', 'tripWeatherCheck'], wasHidden = ids.filter(id => document.getElementById(id).hidden);
-      renderTripWaterPlan(trip); renderTripSleepCheck(trip); renderTripWeatherCheck(trip);
+      renderTripWaterPlan(trip); renderTripSleepCheck(trip); renderTripRainGear(trip); renderTripWeatherCheck(trip);
       wasHidden.map(id => document.getElementById(id)).filter(e => !e.hidden).forEach(e=>{
         e.classList.remove('plan-line-in'); void e.offsetWidth; e.classList.add('plan-line-in');
       });
@@ -706,6 +706,7 @@ function renderTripGear(trip){
   renderTripFoodPlan(trip, gearList);
   renderTripWaterPlan(trip);
   renderTripSleepCheck(trip);
+  renderTripRainGear(trip);
   renderTripAltitude(trip);
   renderTripWeatherCheck(trip);
   const sosEl = document.getElementById('tripEmergency'), sos = tripEmergencyNumbers(trip);
@@ -868,6 +869,20 @@ function renderTripAltitude(trip){
 // Storms and strong wind in the forecast: about 48 km/h makes walking hard
 // and 64 km/h knocks you off balance (Met Office), more on summits; with
 // thunder, be off ridges and summits before afternoon storms build.
+// Rain likely (50 % or more on a day) and nothing waterproof packed: wet
+// and windy is how hikers get cold, and a hooded jacket is the fix.
+function renderTripRainGear(trip){
+  const el = document.getElementById('tripRainGear');
+  const d = tripForecastDaily[trip.id], probs = d && d.precipitation_probability_max || [];
+  let wet = -1;
+  probs.forEach((p, i) => { if(p >= 50 && (wet < 0 || p > probs[wet])) wet = i; });
+  el.hidden = tripStatus(trip) !== 'planned' || wet < 0 || !tripGearItemsList(trip).length || tripHasRainGear(trip);
+  if(el.hidden) return;
+  const mm = d.precipitation_sum && d.precipitation_sum[wet];
+  planLine(el, 'Rain gear: ' + Math.round(probs[wet]) + ' % chance of rain on ' + friendlyDate(d.time[wet]) + (mm ? ' (' + mm + '\u00a0mm)' : '') +
+    ' and no rain jacket packed — wet and windy is how hikers get cold; a hooded waterproof keeps you dry.', true);
+}
+
 function renderTripWeatherCheck(trip){
   const el = document.getElementById('tripWeatherCheck');
   const d = tripForecastDaily[trip.id];

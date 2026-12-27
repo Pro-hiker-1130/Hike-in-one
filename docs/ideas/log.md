@@ -3,6 +3,14 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-27 — research
+
+- **Looked at:** rain-gear advice for hikers (REI, Popular Science, Andrew Skurka, Backpacking Light forum; 1 search, 0 fetches). There is no fixed percentage rule. The common advice is to bring a real hooded rain jacket when rain is likely or the forecast is uncertain, because wet and windy conditions speed up getting cold.
+- **Changed:** a planned trip's planning card gets an amber "Rain gear:" line when a forecast day has a 50 % or higher chance of rain and nothing waterproof is packed. It reads, for example: "80 % chance of rain on Thu 31 Dec 2026 (12.5 mm) and no rain jacket packed — wet and windy is how hikers get cold; a hooded waterproof keeps you dry." It matches names like rain jacket, shell, waterproof, poncho, Gore-Tex or anorak; a pack's rain cover doesn't count. The line stays hidden with no gear packed, and once a waterproof is packed.
+- **Tests:** the forecast e2e test checks the line, and that it hides for a rain jacket or a poncho. 65 unit and 69 e2e tests pass. Cache bumped to v117.
+- **For the owner:** the 50 % threshold is a judgement call.
+- **Next:** polish day.
+
 ## 2026-12-26 — polish
 
 - **Looked at:** a planned trip's page on a 390 px phone. The Directions button and the new "Getting there" link both leave the app for the maps app in a new tab, but nothing said so.

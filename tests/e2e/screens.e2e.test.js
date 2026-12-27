@@ -487,6 +487,18 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
   }, rating);
   assert.equal(await sleep('5°C'), 'Sleep: Revelation 20 is rated to 5 °C, above the forecast low of 4 °C — bring a warmer bag or extra layers.');
   assert.equal(await sleep('-2 C'), 'Sleep: Revelation 20 is rated to −2 °C, comfortably below the forecast low of 4 °C.');
+  // 80 % rain on day 2 and no waterproof packed (a pack's rain cover doesn't count): a marked line, gone once a jacket is packed.
+  const rain = names => page.evaluate(n => {
+    gearItems.push(...n.map((name, i) => ({ id: 'rg' + i, name, category: 'Clothing', weightGrams: 200, quantity: 1, status: 'active' })));
+    trips.find(tr => tr.id === 'trip_wx').gearIds = ['g2', ...n.map((x, i) => 'rg' + i)]; renderTripDetail();
+    const el = document.getElementById('tripRainGear'), out = el.hidden ? null : [el.textContent.replace(/on \w{3} \d+ \w{3} \d{4}/, 'on DAY'), el.classList.contains('needs-attention')];
+    gearItems = gearItems.filter(g => !g.id.startsWith('rg')); trips.find(tr => tr.id === 'trip_wx').gearIds = ['g2']; renderTripDetail();
+    return out;
+  }, names);
+  assert.deepEqual(await rain(['Pack rain cover']), ['Rain gear: 80 % chance of rain on DAY (12.5\u00a0mm) and no rain jacket packed — ' +
+    'wet and windy is how hikers get cold; a hooded waterproof keeps you dry.', true]);
+  assert.equal(await rain(['Torrentshell 3L rain jacket']), null);
+  assert.equal(await rain(['Poncho']), null);
   // Storms and strong wind: none in this forecast (wind up to 32 km/h)...
   assert.ok(await page.isHidden('#tripWeatherCheck'));
   // ...but thunder on day 1 and 70 km/h on day 2 get a marked line.
