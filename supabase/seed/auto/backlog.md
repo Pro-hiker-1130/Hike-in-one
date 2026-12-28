@@ -304,3 +304,9 @@ pin down to "Skipped" with a reason.
 - Norrona Falketind flex1 pants, Svalbard lightweight, Bitihorn Active 2.0: single or conflicting figures.
 - Six Moon Designs Haven (2 lb 2 oz vs 2 lb 6 oz), Gossamer Gear Whisper: conflicting or no weight. Tarptent Stratospire (non-Li) and Ultra: not confirmed.
 - Salomon Outline 1 shirt, Under Armour/Nike/Adidas shirts: single or no weight.
+- Fjallraven Keb Agile and Abisko Midsummer Zip-off (single listing): not added. Abisko Lite Shorts retailer sizes 286 to 305 g.
+- Black Diamond HighLine Stretch, Stormline Stretch (same product as Fineline Stretch): skipped.
+- Mammut Aenergy IN Hybrid Hooded Vest (single), Rime Light IN Flex vest, Kento Light HS: no weight found.
+- Patagonia Houdini Stash 1/2 Zip (single), Houdini Pullover, Houdini Vest (stated 74 g vs measured 67 g): skipped.
+- Mountain Hardwear Dynama and Basin Pants: no weight found.
+- Arc'teryx Gamma Pants (354 to 380 g by version), Beta Pants (308 to 329 g): version-ambiguous.
