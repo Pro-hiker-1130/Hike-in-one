@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-28 — polish
+
+- **Looked at:** a planned trip's planning card on a 390 px phone with a wet, frosty forecast. It had up to five amber "check" lines (food, sleep, rain gear, weather, essentials) above four plain ones. Only small dots told the two kinds apart.
+- **Changed:** the lines to act on now sit together on a faint amber band across the top of the card, with amber dividers between them. The information lines below stay white. With no lines to check, the card looks as before. The band colour fades when a line changes (no fade under reduced motion). It's CSS only; text and order are unchanged.
+- **Tests:** 65 unit and 69 e2e tests pass. Cache bumped to v118. Budget used: 0 searches, 0 fetches.
+- **Next:** research day.
+
 ## 2026-12-27 — research
 
 - **Looked at:** rain-gear advice for hikers (REI, Popular Science, Andrew Skurka, Backpacking Light forum; 1 search, 0 fetches). There is no fixed percentage rule. The common advice is to bring a real hooded rain jacket when rain is likely or the forecast is uncertain, because wet and windy conditions speed up getting cold.

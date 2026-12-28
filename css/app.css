@@ -943,6 +943,14 @@ label.ghost-btn{display:inline-flex;align-items:center;cursor:pointer;}
 /* The dot is read out as "Check:" (CSS alt text), the line's own text stays as it is. */
 .trip-plan-notes .needs-attention strong::before{content:"" / "Check: ";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;
   background:#D08A1E;vertical-align:1px;box-shadow:0 0 0 3px rgba(208,138,30,0.18);}
+/* Lines to act on sit together at the top on a faint amber band, set apart
+   from the lines that are just for information. */
+.trip-plan-notes{overflow:hidden;}
+.trip-plan-notes:has(> .needs-attention:not([hidden])){padding-top:0;}
+.trip-plan-notes > .food-plan.needs-attention{margin:0 -14px;padding:9px 14px;background:rgba(208,138,30,0.07);
+  transition:background-color .25s;}
+.trip-plan-notes > p.needs-attention:not([hidden]) ~ p.needs-attention:not([hidden]){border-top-color:rgba(208,138,30,0.22);}
+@media (prefers-reduced-motion: reduce){.trip-plan-notes > .food-plan.needs-attention{transition:none;}}
 /* Worn gear on a planned trip */
 .gear-wear-warning{margin:0 0 10px;padding:8px 12px;border-radius:8px;font-size:13px;color:#7A2E0E;background:#F6E3D8;}
 .gear-wear-warning[hidden]{display:none;}
