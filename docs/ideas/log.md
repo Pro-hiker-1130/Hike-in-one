@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-29 — research
+
+- **Looked at:** hiking in fresh snow (Columbia, Advnture, Ordnance Survey, Utah State Parks, Backcountry; 1 search, 0 fetches). Snow can bury trail markers and sometimes the whole path. Other people's tracks can lead astray. A route line on a phone or map helps. A two-hour summer walk can take four or five hours in snow.
+- **Changed:** the amber "Weather:" check in a planned trip's planning card now also warns of snow in the forecast (weather codes 71–77, 85–86): "snow possible on Sat 2 Jan 2027 — it can hide the path and its markers and slows walking a lot; keep the route on your phone or map". The "Rain gear:" line now says "chance of snow" when that day's forecast is snow.
+- **Tests:** the forecast e2e test checks the snow warning. 65 unit and 69 e2e tests pass. Cache bumped to v119.
+- **Next:** polish day.
+
 ## 2026-12-28 — polish
 
 - **Looked at:** a planned trip's planning card on a 390 px phone with a wet, frosty forecast. It had up to five amber "check" lines (food, sleep, rain gear, weather, essentials) above four plain ones. Only small dots told the two kinds apart.

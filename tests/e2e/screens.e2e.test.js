@@ -517,6 +517,14 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     'frost down to −4 °C on DAY — expect icy patches; light traction (microspikes) helps; ' +
     'UV up to 8 (very high) on DAY — sun protection is essential, and UV is stronger up high.', true, 5], 'five warnings, as a short list');
   assert.ok(await page.isHidden('#tripWeatherCheck'), 'calm again');
+  // Snow on day 1: the path and its markers can disappear.
+  assert.equal(await page.evaluate(()=>{
+    const d = tripForecastDaily['trip_wx'], keep = d.weather_code;
+    d.weather_code = [73, 3]; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    const out = document.getElementById('tripWeatherCheck').textContent.replace(/on \w{3} \d+ \w{3} \d{4}/g, 'on DAY');
+    d.weather_code = keep; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    return out;
+  }), 'Weather: snow possible on DAY — it can hide the path and its markers and slows walking a lot; keep the route on your phone or map.');
   assert.deepEqual(asked, [['46.02', '7.75', soon, isoInDays(4)]], 'only the rounded start point and the dates are sent');
   await page.evaluate(()=> renderTripDetail());
   assert.equal(asked.length, 1, 're-rendering does not ask again');

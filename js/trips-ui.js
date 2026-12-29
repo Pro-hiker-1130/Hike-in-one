@@ -879,7 +879,7 @@ function renderTripRainGear(trip){
   el.hidden = tripStatus(trip) !== 'planned' || wet < 0 || !tripGearItemsList(trip).length || tripHasRainGear(trip);
   if(el.hidden) return;
   const mm = d.precipitation_sum && d.precipitation_sum[wet];
-  planLine(el, 'Rain gear: ' + Math.round(probs[wet]) + ' % chance of rain on ' + friendlyDate(d.time[wet]) + (mm ? ' (' + mm + '\u00a0mm)' : '') +
+  planLine(el, 'Rain gear: ' + Math.round(probs[wet]) + ' % chance of ' + ([71, 73, 75, 77, 85, 86].includes(d.weather_code && d.weather_code[wet]) ? 'snow' : 'rain') + ' on ' + friendlyDate(d.time[wet]) + (mm ? ' (' + mm + '\u00a0mm)' : '') +
     ' and no rain jacket packed — wet and windy is how hikers get cold; a hooded waterproof keeps you dry.', true);
 }
 
@@ -899,7 +899,9 @@ function renderTripWeatherCheck(trip){
   let frost = -1;
   if(d) (d.temperature_2m_min || []).forEach((t, i) => { if(t != null && t <= 0 && (frost < 0 || t < d.temperature_2m_min[frost])) frost = i; });
   const glaze = d ? d.time.findIndex((t, i) => [56, 57, 66, 67].includes(d.weather_code[i])) : -1;
-  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0);
+  // Snow (WMO 71-77, 85-86) can hide the path and its markers, and walking in it takes far longer.
+  const snow = d ? d.time.findIndex((t, i) => [71, 73, 75, 77, 85, 86].includes(d.weather_code[i])) : -1;
+  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0 && snow < 0);
   if(el.hidden) return;
   const parts = [];
   if(storm >= 0) parts.push('thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
@@ -909,6 +911,7 @@ function renderTripWeatherCheck(trip){
       ' on exposed ground, and summits are often windier');
   }
   if(glaze >= 0) parts.push('freezing rain possible on ' + day(glaze) + ', which glazes paths that only look wet');
+  if(snow >= 0) parts.push('snow possible on ' + day(snow) + ' — it can hide the path and its markers and slows walking a lot; keep the route on your phone or map');
   if(frost >= 0){
     const t = Math.round(d.temperature_2m_min[frost]);
     parts.push('frost down to ' + (t < 0 ? '\u2212' : '') + Math.abs(t) + ' °C on ' + day(frost) + ' — expect icy patches; light traction (microspikes) helps');
