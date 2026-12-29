@@ -310,3 +310,9 @@ pin down to "Skipped" with a reason.
 - Patagonia Houdini Stash 1/2 Zip (single), Houdini Pullover, Houdini Vest (stated 74 g vs measured 67 g): skipped.
 - Mountain Hardwear Dynama and Basin Pants: no weight found.
 - Arc'teryx Gamma Pants (354 to 380 g by version), Beta Pants (308 to 329 g): version-ambiguous.
+- Montane Via Dyno, Fireball Hoodie, Meteor, Duality (standard): no weight found. Duality Lite (single US figure).
+- Montbell Ex Light Down and Thermawrap Jacket: no weight found. Plasma 1000 Down Jacket already in catalog.
+- Mountain Equipment Arete: no weight found.
+- Rab Xenair Alpine Insulated (553 g) and Xenair Alpine Flex (354 g): single brand figures, skipped. Xenon, Torque: no weight found.
+- Big Agnes Blacktail 3 (single REI snippet), Zirkel, Slater UL, Seedhouse SL3: unreliable or none.
+- REI Co-op Trailmade 2 and Passage 2: no reliable trail weight.
