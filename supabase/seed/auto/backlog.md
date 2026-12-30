@@ -316,3 +316,12 @@ pin down to "Skipped" with a reason.
 - Rab Xenair Alpine Insulated (553 g) and Xenair Alpine Flex (354 g): single brand figures, skipped. Xenon, Torque: no weight found.
 - Big Agnes Blacktail 3 (single REI snippet), Zirkel, Slater UL, Seedhouse SL3: unreliable or none.
 - REI Co-op Trailmade 2 and Passage 2: no reliable trail weight.
+- Nemo Dagger OSMO 3P and Atom OSMO 1P: no new figure. Hornet OSMO 2P already in catalog.
+- Sea to Summit Ikos TR1 and Telos TR1: no weight found. Alto TR1 Plus (garbled REI figure).
+- Zpacks Triplex Lite and Duplex Zip Lite: no listing found.
+- Terra Nova Laser Pulse Ultra 1 (450 vs 480 g) and Laser Ultra 1 (discontinued), Superlite Voyager, Laser Competition 2: skipped.
+- Vango Mirage Pro 200 (3.02 kg total vs 2.68 kg trail), Mirage Pro 100, F10 Helium UL 2: unclear.
+- Exped Orion II UL (single retailer), Mira II HL (1.15 vs 1.25 kg): skipped.
+- Patagonia Quandary Shorts, Baggies Longs, Skyline Traveler: no weight found.
+- Arc'teryx Konseal and Palisade pants: no weight found. Gamma Quick Dry shorts (single retailers).
+- Outdoor Research Ferrosi Pants already in catalog; Apollo Rain Pants and Aspire II men's: no weight found.

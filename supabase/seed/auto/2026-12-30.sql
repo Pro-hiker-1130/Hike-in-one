@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Zpacks', 'Triplex Classic', null, 'Shelter', 606, '{"capacity_persons": 3}', 'Three-person single-wall Dyneema trekking-pole tent. Listed weight is 21.4 oz (606 g) on Zpacks; CleverHiker lists 21.6 oz (612 g).', 'https://zpacks.com/products/triplex-classic-tent', 'seed'),
+('Exped', 'Venus II UL', 'Minimum weight', 'Shelter', 2100, '{"capacity_persons": 2}', 'Two-person three-season tunnel tent. Listed minimum weight is 2.10 kg on Exped; a retailer weighs 2127 g without pegs and bags. Packed weight is 2.40 kg.', 'https://www.exped.com/en/products/tents-and-tarps/venus-ii-ul', 'seed'),
+('Arc''teryx', 'Gamma SL 9" Shorts', 'Men''s', 'Clothing', 195, '{"waterproof": false}', 'Lightweight stretch hiking shorts. Listed weight is 195 g at retailers; REI lists 6.9 oz.', 'https://www.als.com/arcteryx-gamma-sl-9-short-mens-10612301/p', 'seed')
+on conflict (normalized_key) do nothing;
