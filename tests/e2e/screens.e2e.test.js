@@ -511,10 +511,11 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     [d.weather_code, d.wind_speed_10m_max, d.temperature_2m_min] = keep; delete d.uv_index_max; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
     return out;
   });
+  // In date order: day 1's storm and frost, then day 2's wind, freezing rain and UV.
   assert.deepEqual(stormy, ['Weather: thunderstorms possible on DAY — aim to be off ridges and summits by early afternoon; ' +
+    'frost down to −4 °C on DAY — expect icy patches; light traction (microspikes) helps; ' +
     'wind up to 70 km/h on DAY, enough to knock you off balance on exposed ground, and summits are often windier; ' +
     'freezing rain possible on DAY, which glazes paths that only look wet; ' +
-    'frost down to −4 °C on DAY — expect icy patches; light traction (microspikes) helps; ' +
     'UV up to 8 (very high) on DAY — sun protection is essential, and UV is stronger up high.', true, 5], 'five warnings, as a short list');
   assert.ok(await page.isHidden('#tripWeatherCheck'), 'calm again');
   // Snow on day 1: the path and its markers can disappear.

@@ -903,24 +903,26 @@ function renderTripWeatherCheck(trip){
   const snow = d ? d.time.findIndex((t, i) => [71, 73, 75, 77, 85, 86].includes(d.weather_code[i])) : -1;
   el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0 && snow < 0);
   if(el.hidden) return;
-  const parts = [];
-  if(storm >= 0) parts.push('thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
+  // Each warning with its day, listed in date order (same day: the order below).
+  const found = [], add = (i, text) => found.push([i, text]);
+  if(storm >= 0) add(storm, 'thunderstorms possible on ' + day(storm) + ' — aim to be off ridges and summits by early afternoon');
   if(windy >= 0){
     const w = Math.round(d.wind_speed_10m_max[windy]);
-    parts.push('wind up to ' + w + ' km/h on ' + day(windy) + (w >= 64 ? ', enough to knock you off balance' : ', which makes walking hard') +
+    add(windy, 'wind up to ' + w + ' km/h on ' + day(windy) + (w >= 64 ? ', enough to knock you off balance' : ', which makes walking hard') +
       ' on exposed ground, and summits are often windier');
   }
-  if(glaze >= 0) parts.push('freezing rain possible on ' + day(glaze) + ', which glazes paths that only look wet');
-  if(snow >= 0) parts.push('snow possible on ' + day(snow) + ' — it can hide the path and its markers and slows walking a lot; keep the route on your phone or map');
+  if(glaze >= 0) add(glaze, 'freezing rain possible on ' + day(glaze) + ', which glazes paths that only look wet');
+  if(snow >= 0) add(snow, 'snow possible on ' + day(snow) + ' — it can hide the path and its markers and slows walking a lot; keep the route on your phone or map');
   if(frost >= 0){
     const t = Math.round(d.temperature_2m_min[frost]);
-    parts.push('frost down to ' + (t < 0 ? '\u2212' : '') + Math.abs(t) + ' °C on ' + day(frost) + ' — expect icy patches; light traction (microspikes) helps');
+    add(frost, 'frost down to ' + (t < 0 ? '\u2212' : '') + Math.abs(t) + ' °C on ' + day(frost) + ' — expect icy patches; light traction (microspikes) helps');
   }
   if(sunny >= 0){
     const u = Math.round(uvs[sunny]);
-    parts.push('UV up to ' + u + ' (' + (u >= 8 ? 'very high' : 'high') + ') on ' + day(sunny) +
+    add(sunny, 'UV up to ' + u + ' (' + (u >= 8 ? 'very high' : 'high') + ') on ' + day(sunny) +
       ' — sun protection is essential, and UV is stronger up high');
   }
+  const parts = found.sort((a, b) => a[0] - b[0]).map(f => f[1]);
   planLine(el, 'Weather: ' + parts.join('; ') + '.', true);
   // Several warnings read better as a short list than one long sentence
   // (same words; the spaces between items keep the text as it was).

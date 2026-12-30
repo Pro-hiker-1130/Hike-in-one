@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-30 — polish
+
+- **Looked at:** the "Weather:" check in a planned trip's planning card, with snow and frost on different days. Warnings were listed by type, so "snow on Sat" came before "frost on Fri", which reads backwards when planning day by day.
+- **Changed:** warnings are now listed in date order. Warnings on the same day keep their usual order (storms, wind, freezing rain, snow, frost, UV). The words are unchanged.
+- **Tests:** the forecast e2e test now expects day 1's storm and frost before day 2's wind, freezing rain and UV. 65 unit and 69 e2e tests pass. Cache bumped to v120. Budget used: 0 searches, 0 fetches.
+- **Next:** research day.
+
 ## 2026-12-29 — research
 
 - **Looked at:** hiking in fresh snow (Columbia, Advnture, Ordnance Survey, Utah State Parks, Backcountry; 1 search, 0 fetches). Snow can bury trail markers and sometimes the whole path. Other people's tracks can lead astray. A route line on a phone or map helps. A two-hour summer walk can take four or five hours in snow.

@@ -114,6 +114,7 @@ One line each: idea — seen in — why it helps here — size (S/M/L).
 - 2026-12-27 — Rain gear check: likely rain and no waterproof packed (research)
 - 2026-12-28 — Planning card: lines to check grouped on an amber band (polish)
 - 2026-12-29 — Snow in the forecast: warning in the weather check (research)
+- 2026-12-30 — Weather warnings listed in date order (polish)
 
 - 2026-11-04 — Back to start (round trip) in the route planner (research, Komoot idea)
 - 2026-11-04 — Food estimate for a planned trip (research, Packstack idea)
