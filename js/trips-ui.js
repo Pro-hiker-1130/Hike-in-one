@@ -901,7 +901,10 @@ function renderTripWeatherCheck(trip){
   const glaze = d ? d.time.findIndex((t, i) => [56, 57, 66, 67].includes(d.weather_code[i])) : -1;
   // Snow (WMO 71-77, 85-86) can hide the path and its markers, and walking in it takes far longer.
   const snow = d ? d.time.findIndex((t, i) => [71, 73, 75, 77, 85, 86].includes(d.weather_code[i])) : -1;
-  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0 && snow < 0);
+  // Heat: a high of 30 °C or more; park services advise walking in the cooler hours and salty food with water.
+  let hot = -1;
+  if(d) (d.temperature_2m_max || []).forEach((t, i) => { if(t != null && t >= 30 && (hot < 0 || t > d.temperature_2m_max[hot])) hot = i; });
+  el.hidden = tripStatus(trip) !== 'planned' || (storm < 0 && windy < 0 && sunny < 0 && frost < 0 && glaze < 0 && snow < 0 && hot < 0);
   if(el.hidden) return;
   // Each warning with its day, listed in date order (same day: the order below).
   const found = [], add = (i, text) => found.push([i, text]);
@@ -917,6 +920,8 @@ function renderTripWeatherCheck(trip){
     const t = Math.round(d.temperature_2m_min[frost]);
     add(frost, 'frost down to ' + (t < 0 ? '\u2212' : '') + Math.abs(t) + ' °C on ' + day(frost) + ' — expect icy patches; light traction (microspikes) helps');
   }
+  if(hot >= 0) add(hot, 'heat up to ' + Math.round(d.temperature_2m_max[hot]) + ' °C on ' + day(hot) +
+    ' — walk in the cooler morning and evening, rest in shade at midday, and eat salty snacks with your water');
   if(sunny >= 0){
     const u = Math.round(uvs[sunny]);
     add(sunny, 'UV up to ' + u + ' (' + (u >= 8 ? 'very high' : 'high') + ') on ' + day(sunny) +

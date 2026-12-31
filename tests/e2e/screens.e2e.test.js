@@ -518,6 +518,14 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     'freezing rain possible on DAY, which glazes paths that only look wet; ' +
     'UV up to 8 (very high) on DAY — sun protection is essential, and UV is stronger up high.', true, 5], 'five warnings, as a short list');
   assert.ok(await page.isHidden('#tripWeatherCheck'), 'calm again');
+  // A 33 °C day: walk in the cooler hours.
+  assert.equal(await page.evaluate(()=>{
+    const d = tripForecastDaily['trip_wx'], keep = d.temperature_2m_max;
+    d.temperature_2m_max = [29.9, 32.6]; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    const out = document.getElementById('tripWeatherCheck').textContent.replace(/on \w{3} \d+ \w{3} \d{4}/g, 'on DAY');
+    d.temperature_2m_max = keep; renderTripWeatherCheck(trips.find(tr => tr.id === 'trip_wx'));
+    return out;
+  }), 'Weather: heat up to 33 °C on DAY — walk in the cooler morning and evening, rest in shade at midday, and eat salty snacks with your water.');
   // Snow on day 1: the path and its markers can disappear.
   assert.equal(await page.evaluate(()=>{
     const d = tripForecastDaily['trip_wx'], keep = d.weather_code;

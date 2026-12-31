@@ -3,6 +3,14 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2026-12-31 — research
+
+- **Looked at:** hiking in the heat (NPS heat-illness pages for Glacier, Big Bend and Grand Canyon, the National Weather Service, Texas Parks & Wildlife; 1 search, 0 fetches). They agree: walk in the cooler morning and evening, not in the heat of the day; rest in shade; eat salty snacks with water (plain water alone risks hyponatremia); stop at the first warning signs.
+- **Changed:** the amber "Weather:" check in a planned trip's planning card now flags a forecast high of 30 °C or more: "heat up to 33 °C on Sun 3 Jan 2027 — walk in the cooler morning and evening, rest in shade at midday, and eat salty snacks with your water". It sits in date order with the other warnings.
+- **Tests:** the forecast e2e test checks it (29.9 °C on day 1 doesn't count, 32.6 °C on day 2 does). 65 unit and 69 e2e tests pass. Cache bumped to v121.
+- **For the owner:** the 30 °C threshold is a judgement call; no source gives one number.
+- **Next:** polish day.
+
 ## 2026-12-30 — polish
 
 - **Looked at:** the "Weather:" check in a planned trip's planning card, with snow and frost on different days. Warnings were listed by type, so "snow on Sat" came before "frost on Fri", which reads backwards when planning day by day.
