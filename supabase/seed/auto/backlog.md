@@ -325,3 +325,7 @@ pin down to "Skipped" with a reason.
 - Patagonia Quandary Shorts, Baggies Longs, Skyline Traveler: no weight found.
 - Arc'teryx Konseal and Palisade pants: no weight found. Gamma Quick Dry shorts (single retailers).
 - Outdoor Research Ferrosi Pants already in catalog; Apollo Rain Pants and Aspire II men's: no weight found.
+- Patagonia Down Sweater Vest and Capilene Cool Daily Hoody (single REI figures), Nano Puff Vest (227 to 280 g by version), Micro Puff Vest, Nano Puff Hoody: skipped.
+- Arc'teryx Beta Insulated (640 vs 680 g), Nuclei, Zeta AR: skipped or no figure. Rab Phantom and Vapour-Rise Hoody: no weight found. Kinetic Alpine 2.0 already in catalog.
+- Black Diamond Alpine Pants (339 vs 400 g), Alpine Hybrid (discontinued), Technician Pro Alpine (discontinued), Notion: skipped.
+- Smartwool Intraknit Active and Hike Light Crew Sock: no reliable figure.
