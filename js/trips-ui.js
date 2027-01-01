@@ -531,11 +531,13 @@ function renderTripWeather(trip, tks){
       // "−1 to 9 °C": a real minus and words, not "-1–9"; the weather word in bold.
       const temp = v => v == null ? '–' : (Math.round(v) < 0 ? '\u2212' : '') + Math.abs(Math.round(v));
       const word = weatherWord(d.weather_code[i]);
-      const rest = [temp(d.temperature_2m_min[i]) + ' to ' + temp(d.temperature_2m_max[i]) + ' °C',
-        'rain ' + r(d.precipitation_probability_max[i]) + ' %' + (d.precipitation_sum[i] ? ' (' + d.precipitation_sum[i] + ' mm)' : ''),
-        'wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h'].join(' · ');
-      if(word){ const b = document.createElement('strong'); b.textContent = word; row.lastChild.append(b, ' · ' + rest); }
-      else row.lastChild.textContent = rest;
+      // A frosty low (0 °C or below) and a hot high (30 °C or more) get the colours of the weather check.
+      const tspan = (v, cls) => { const t = document.createElement('span'); t.textContent = temp(v); if(cls) t.className = 'trip-weather-t ' + cls; return t; };
+      const lo = d.temperature_2m_min[i], hi = d.temperature_2m_max[i];
+      const rest = ' · rain ' + r(d.precipitation_probability_max[i]) + ' %' + (d.precipitation_sum[i] ? ' (' + d.precipitation_sum[i] + ' mm)' : '') +
+        ' · wind up to ' + r(d.wind_speed_10m_max[i]) + ' km/h';
+      if(word){ const b = document.createElement('strong'); b.textContent = word; row.lastChild.append(b, ' · '); }
+      row.lastChild.append(tspan(lo, lo != null && lo <= 0 ? 'is-cold' : ''), ' to ', tspan(hi, hi != null && hi >= 30 ? 'is-hot' : ''), ' °C' + rest);
       // The day's UV, amber from 6 (high), where sun protection is a must.
       const uv = d.uv_index_max ? d.uv_index_max[i] : null;
       if(uv != null){

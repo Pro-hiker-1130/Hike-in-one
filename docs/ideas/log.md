@@ -3,6 +3,13 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2027-01-01 — polish
+
+- **Looked at:** a planned trip's forecast rows on a 390 px phone with a −1 °C night and a 33 °C day. The weather check flags both, but in the rows they looked like any other temperature. Only UV had a colour.
+- **Changed:** in the forecast rows, a low of 0 °C or below is now shown in a cool blue, and a high of 30 °C or more in the same amber as high UV. These use the weather check's thresholds; everything else stays plain. The row text is unchanged; the numbers are now wrapped in spans.
+- **Tests:** 65 unit and 69 e2e tests pass. Cache bumped to v122. Budget used: 0 searches, 0 fetches.
+- **Next:** research day.
+
 ## 2026-12-31 — research
 
 - **Looked at:** hiking in the heat (NPS heat-illness pages for Glacier, Big Bend and Grand Canyon, the National Weather Service, Texas Parks & Wildlife; 1 search, 0 fetches). They agree: walk in the cooler morning and evening, not in the heat of the day; rest in shade; eat salty snacks with water (plain water alone risks hyponatremia); stop at the first warning signs.
