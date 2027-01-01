@@ -329,3 +329,7 @@ pin down to "Skipped" with a reason.
 - Arc'teryx Beta Insulated (640 vs 680 g), Nuclei, Zeta AR: skipped or no figure. Rab Phantom and Vapour-Rise Hoody: no weight found. Kinetic Alpine 2.0 already in catalog.
 - Black Diamond Alpine Pants (339 vs 400 g), Alpine Hybrid (discontinued), Technician Pro Alpine (discontinued), Notion: skipped.
 - Smartwool Intraknit Active and Hike Light Crew Sock: no reliable figure.
+- Klattermusen Vanadis and Eir: no weight found. Houdini (Sweden) Pace Jacket 386 g and Pace Trail Houdi 170 g: single retailer figures, skipped.
+- Jack Wolfskin Prelight 2.5L (165 to 240 g across sources), Jasper, Stormy Point: skipped or no figure.
+- Lowe Alpine jackets and Peak Performance: no weight found. Bergans Y LightLine Air 3L (271 g), Lava Light Down (450 g reference): single figures, skipped.
+- Big Agnes Copper Spur HV UL2 Bikepack (1330 to 1580 g by source) and Fly Creek HV UL1: still unresolved.

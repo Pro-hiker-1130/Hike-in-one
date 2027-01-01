@@ -1,0 +1,5 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Klättermusen', 'Brage 2.0 Jacket', 'Men''s L', 'Clothing', 960, '{"waterproof": true}', 'Durable hardshell jacket. Listed weight is 960 g for a men''s large on Klättermusen and Altitude Sports; the original Brage was 816 g in a medium. Listed as discontinued at some retailers.', 'https://www.klattermusen.com/all-mountain-icons/brage/', 'seed'),
+('Bergans', 'Microlight Jacket', 'Men''s L', 'Clothing', 230, '{"waterproof": false}', 'Light windproof jacket for hiking and alpine use. Listed weight is about 230 g for a large on Bergans and at retailers.', 'https://www.bergfreunde.eu/bergans-microlight-jacket-windproof-jacket/', 'seed'),
+('Bergans', 'Y LightLine Pure Windbreaker', 'Men''s L', 'Clothing', 110, '{"waterproof": false}', 'Ultralight packable windbreaker. Listed weight is about 110 g from Bergans; a retailer lists 106 g for a large.', 'https://www.bike24.com/p2764676.html', 'seed')
+on conflict (normalized_key) do nothing;
