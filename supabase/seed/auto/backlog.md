@@ -333,3 +333,8 @@ pin down to "Skipped" with a reason.
 - Jack Wolfskin Prelight 2.5L (165 to 240 g across sources), Jasper, Stormy Point: skipped or no figure.
 - Lowe Alpine jackets and Peak Performance: no weight found. Bergans Y LightLine Air 3L (271 g), Lava Light Down (450 g reference): single figures, skipped.
 - Big Agnes Copper Spur HV UL2 Bikepack (1330 to 1580 g by source) and Fly Creek HV UL1: still unresolved.
+- Fjallraven Keb Latt GTX (176 g brand, very light model, single), Bergtagen Lite (single retailer), Abisko Lite Jacket: skipped or no weight.
+- Norrona Bitihorn Gore-Tex Active 2.0 (160 vs 330 g for XL), Lyngen Lightweight Down750 (337 to 407 g): conflicting.
+- Haglofs L.I.M Jacket GTX Paclite Plus (240 g, single), Roc GTX, Betula Proof, Spira Mimic: skipped or no weight.
+- Vaude Moab UL Hybrid (172 g) and Moab Insulation Light (370 g, single): not added. Moab Jacket IV, Drop III, Lierne: no reliable figure.
+- Salewa Agner, Pedroc: no weight found. Mammut Convey Tour HS Hooded already in catalog; Crater IV, Alnasca: no weight found.

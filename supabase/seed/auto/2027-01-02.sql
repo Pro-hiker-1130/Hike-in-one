@@ -1,0 +1,6 @@
+insert into public.catalog_products (brand, name, model, category, weight_g, specs, description, source_url, origin) values
+('Fjällräven', 'Keb Jacket', 'Men''s M', 'Clothing', 700, '{"waterproof": false}', 'Durable G-1000 stretch trekking jacket. Listed weight is 700 g for size M on Fjällräven''s EU site.', 'https://www.fjallraven.com/eu/en-gb/men/jackets/trekking-jackets/keb-jacket-m', 'seed'),
+('Norrøna', 'Falketind Gore-Tex Paclite Jacket', 'Men''s', 'Clothing', 258, '{"waterproof": true}', 'Lightweight packable waterproof shell. Listed weight is about 258 g at Altitude Sports and in reviews. Reported as discontinued.', 'https://www.altitude-sports.com/p/norrona-falketind-goretex-paclite-jacket-mens-nor-1812-22', 'seed'),
+('Vaude', 'Moab Rain Jacket', 'Men''s', 'Clothing', 335, '{"waterproof": true}', 'Lightweight 2.5-layer rain jacket. Listed weight is 335 g on Vaude.', 'https://www.vaude.com/int/en/40848-moab-rain-jacket-men-s.html', 'seed'),
+('Salewa', 'Puez GTX Paclite Jacket', 'Men''s', 'Clothing', 345, '{"waterproof": true}', 'Lightweight Gore-Tex Paclite shell. Listed weight is 345 g at Galaxus, Trekkinn and Trail magazine; Advnture measured 373 g in a large.', 'https://www.galaxus.ch/en/s8/product/salewa-puez-gore-tex-paclite-jacket-48-m-jackets-21620571', 'seed')
+on conflict (normalized_key) do nothing;
