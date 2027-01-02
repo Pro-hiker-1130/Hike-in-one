@@ -3,6 +3,14 @@
 Newest first. Each run: date, research or polish, what was looked at,
 what changed, anything for the owner.
 
+## 2027-01-02 — research
+
+- **Looked at:** pack weight against body weight (REI, Advnture, Section Hiker, Science Connected, Australian Hiker; 1 search, 0 fetches). The common rule is a loaded backpacking pack of about 20 % of body weight (about 10 % for day hikes). Several sources call it a rough starting point, not a firm limit; fitness and trip length matter too.
+- **Changed:** Settings has a new "Pack load" card with an optional body weight (kg). It's stored only in this device's localStorage: not synced, not in backups, no DB change. With it set, a planned trip's planning card gets a "Pack load:" line, e.g. "3.4 kg in the pack is 5 % of your body weight — within the common guide of about 20 % (add water if it isn't listed)." It counts base and consumables, not worn gear. Above 20 % the line turns amber and points to the big three. Clearing the field removes the line.
+- **Tests:** the forecast e2e test checks 22 % (amber) and 14 % at two body weights, and no line without one. 65 unit and 69 e2e tests pass. Cache bumped to v123.
+- **For the owner:** body weight is personal, so it stays on the device. Should it sync with the account like the rest, or should this be dropped? The 20 % wording is also a judgement call.
+- **Next:** polish day.
+
 ## 2027-01-01 — polish
 
 - **Looked at:** a planned trip's forecast rows on a 390 px phone with a −1 °C night and a 33 °C day. The weather check flags both, but in the rows they looked like any other temperature. Only UV had a colour.

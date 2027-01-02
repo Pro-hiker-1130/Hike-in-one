@@ -151,6 +151,11 @@ function tripWeightSplit(trip){
   tripGearItemsList(trip).forEach(g => { split[gearPackRole(g)] += (g.weightGrams || 0) * (g.quantity || 1); });
   return split;
 }
+// Body weight (kg), kept on this device only, for the pack-load line.
+const BODY_KG_KEY = 'hio-body-kg';
+function bodyWeightKg(){
+  try{ const v = Number(localStorage.getItem(BODY_KG_KEY)); return v >= 20 && v <= 250 ? v : null; }catch(e){ return null; }
+}
 // The "big three" — pack, shelter and sleep system — usually the heaviest
 // items and the first place to save weight. Grams per category, plus total.
 const BIG_THREE = [['Backpack', 'pack'], ['Shelter', 'shelter'], ['Sleep system', 'sleep system']];

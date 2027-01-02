@@ -389,6 +389,13 @@ document.getElementById('tripDifficultyFilter').addEventListener('click', e=>{
   tripDifficultyFilter = b.dataset.level;
   renderTripCards();
 });
+const bodyWeightInput = document.getElementById('bodyWeightInput');
+bodyWeightInput.value = bodyWeightKg() || '';
+bodyWeightInput.addEventListener('change', ()=>{
+  const v = Math.round(Number(bodyWeightInput.value));
+  try{ if(v >= 20 && v <= 250) localStorage.setItem(BODY_KG_KEY, String(v)); else { localStorage.removeItem(BODY_KG_KEY); bodyWeightInput.value = ''; } }catch(e){}
+  if(currentTripId) renderTripDetail();
+});
 document.getElementById('paceUseMine').addEventListener('change', e=>{
   try{ if(e.target.checked) localStorage.removeItem(PACE_OFF_KEY); else localStorage.setItem(PACE_OFF_KEY, '1'); }catch(err){}
   renderPaceSettings();

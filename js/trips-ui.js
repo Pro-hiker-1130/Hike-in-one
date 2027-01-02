@@ -692,6 +692,17 @@ function renderTripGear(trip){
     '<span class="pack-split-part pack-split-'+r+'"><span class="pack-split-label">'+
       {base:'Base', worn:'Worn', consumable:'Consumable'}[r]+'</span> '+formatWeight(split[r])+'</span>').join('');
 
+  // What's carried in the pack (base + consumables, not worn) against the
+  // common guide of about 20 % of body weight; only with a body weight set.
+  const loadEl = document.getElementById('tripPackLoad'), bodyKg = bodyWeightKg();
+  const carried = split.base + split.consumable;
+  loadEl.hidden = tripStatus(trip) !== 'planned' || !bodyKg || !carried;
+  if(!loadEl.hidden){
+    const pct = Math.round(carried / 10 / bodyKg);
+    planLine(loadEl, 'Pack load: ' + formatWeight(carried) + ' in the pack is ' + pct + ' % of your body weight' + (pct > 20
+      ? ' — above the common guide of about 20 %; the big three are the first place to save.'
+      : ' — within the common guide of about 20 % (add water if it isn\u2019t listed).'), pct > 20);
+  }
   const big = tripBigThree(trip);
   const bigEl = document.getElementById('tripBigThree');
   bigEl.hidden = !big.total;

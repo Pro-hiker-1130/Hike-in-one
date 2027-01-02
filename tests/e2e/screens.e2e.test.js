@@ -499,6 +499,21 @@ test('trips: a planned trip within 16 days shows the forecast at its start, furt
     'wet and windy is how hikers get cold; a hooded waterproof keeps you dry.', true]);
   assert.equal(await rain(['Torrentshell 3L rain jacket']), null);
   assert.equal(await rain(['Poncho']), null);
+  // Pack load against body weight (set in Settings, kept on this device): base + consumables, not worn.
+  const load = kg => page.evaluate(k => {
+    const inp = document.getElementById('bodyWeightInput'); inp.value = k; inp.dispatchEvent(new Event('change'));
+    gearItems.push({ id: 'pl1', name: 'Big pack', category: 'Backpack', weightGrams: 11000, quantity: 1, status: 'active' },
+      { id: 'pl2', name: 'Boots', category: 'Footwear', weightGrams: 1500, quantity: 1, status: 'active', packRole: 'worn' });
+    trips.find(tr => tr.id === 'trip_wx').gearIds = ['pl1', 'pl2']; renderTripDetail();
+    const el = document.getElementById('tripPackLoad'), out = el.hidden ? null : [el.textContent, el.classList.contains('needs-attention')];
+    gearItems = gearItems.filter(g => !g.id.startsWith('pl')); trips.find(tr => tr.id === 'trip_wx').gearIds = ['g2'];
+    return [out, localStorage.getItem('hio-body-kg')];
+  }, kg);
+  assert.deepEqual(await load('50'), [['Pack load: 11 kg in the pack is 22 % of your body weight — above the common guide of about 20 %; ' +
+    'the big three are the first place to save.', true], '50']);
+  assert.deepEqual(await load('80'), [['Pack load: 11 kg in the pack is 14 % of your body weight — within the common guide of about 20 % ' +
+    '(add water if it isn\u2019t listed).', false], '80']);
+  assert.deepEqual(await load(''), [null, null], 'no body weight, no line');
   // Storms and strong wind: none in this forecast (wind up to 32 km/h)...
   assert.ok(await page.isHidden('#tripWeatherCheck'));
   // ...but thunder on day 1 and 70 km/h on day 2 get a marked line.
